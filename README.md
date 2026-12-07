@@ -85,5 +85,5 @@ omarchy agent look theme ~/.config/omarchy/themes/ember-dusk   # 官方主题预
 
 ## License
 
-- 调色板与脚本：MIT
+- 调色板、脚本、预览图：[MIT](./LICENSE)
 - 壁纸：版权归原作所有，仅供主题预览使用，请勿单独分发
