@@ -4,6 +4,11 @@
 
 ![preview](./preview.png)
 
+`preview.png` 是 `omarchy agent look theme` 生成的布局示意（元素摆位为工具示意，非真实桌面）。
+下面是真实桌面实拍 / Real desktop screenshot（2880×1800，Neovim + btop，未修饰直出）：
+
+![real desktop](./preview-desktop.jpg)
+
 ## 理论依据 / Design rationale
 
 本主题的每一处取色都有可检验的依据，按证据强度排序：
@@ -53,7 +58,8 @@ omarchy theme set "Ember Dusk"
 ember-dusk/
 ├── colors.toml        # 调色板（唯一的颜色来源，所有应用配色由它生成）
 ├── backgrounds/       # 4 张壁纸，1-*.jpg 为默认壁纸
-├── preview.png        # omarchy agent look theme 生成预览
+├── preview.png        # omarchy agent look theme 生成预览（布局示意）
+├── preview-desktop.jpg # 真实桌面实拍（2880×1800，Neovim + btop）
 └── tools/check_contrast.py   # WCAG 对比度校验脚本
 ```
 
