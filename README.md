@@ -19,12 +19,14 @@
 2. **眩光与亮度匹配**
    - 拒绝纯白/纯黑极端值；壁纸全部选低亮度暖调自然景，壁纸与 UI 亮度接近，瞳孔不在两者间反复适应。
 3. **色相与调节负担**
-   - 蓝/紫波长因纵向色差聚焦在视网膜前，饱和蓝紫不宜做正文。本主题的蓝 `#7e9cc4`、青 `#8fb6a8` 压成低饱和灰蓝灰青，只做次要点缀；主力点缀色是琥珀/橙/苔绿的暖系。
+   - 蓝/紫波长因纵向色差聚焦在视网膜前，饱和蓝紫不宜做正文。本主题的蓝 `#7e9cc4`、青 `#7aa6b2` 压成低饱和灰蓝灰青，只做次要点缀；主力点缀色是琥珀/橙/苔绿的暖系。
    - 整体调色遵循 Solarized 的方法论：低饱和、统一暖色温、在明度关系成套的前提下设计。
 4. **昼夜节律（限定用途）**
    - 暖色调整体降低短波（~480nm，melanopsin 峰值）成分，对夜间褪黑素抑制更弱。诚实说明：这改善的是睡眠节律；蓝光过滤对视疲劳本身无明显益处（Cochrane 2023 综述）。
 5. **注意力恢复理论（壁纸选法）**
    - Kaplan 的 ART 与 Berman et al. 2008 的实验表明自然景物照片能恢复定向注意力。四张壁纸（暮色秋林 / 金色落叶松山谷 / 雾晨原野 / 余烬日光）均为低亮度暖调自然景。
+6. **色觉缺陷适配（CVD）**
+   - 红绿色弱约占男性 8%。每个语法角色的配对都在 Machado et al. 2009 模拟矩阵下用 CIEDE2000 逐对校验，v2 起按 protan（红色盲）最坏情况校准，详见下文[色觉缺陷适配](#色觉缺陷适配--color-vision-deficiency-cvd)专节。
 
 ### 对比度实测 / Measured contrast
 
@@ -32,16 +34,44 @@
 |---|---|---|---|
 | 正文 foreground | `#f0e6d2` | 12.10:1 | ≥7:1 ✓ |
 | 亮正文 bright_foreground | `#fbf3e2` | 13.58:1 | ≥7:1 ✓ |
-| 注释/次级文字 muted | `#94886f` | 4.29:1 | ≥3:1 ✓（注释是代码中篇幅最大的文字，刻意高于 3:1 下限） |
-| 关键字 bright_magenta | `#dba0bd` | 6.98:1 | ≥3:1 ✓ |
-| 字符串 green | `#a3b46a` | 6.63:1 | ≥3:1 ✓ |
-| 数字 orange | `#e29a4c` | 6.40:1 | ≥3:1 ✓ |
-| 标识符 bright_cyan | `#a8ccc0` | 8.61:1 | ≥3:1 ✓ |
+| 注释/次级文字 muted | `#8d8164` | 3.34:1 | ≥3:1 ✓（v2 略压暗，为拉开 protan 明度阶梯，见下节） |
+| 关键字 bright_magenta | `#b36a92` | 3.85:1 | ≥3:1 ✓（另有加粗冗余） |
+| 字符串 green | `#4f9f8f` | 4.77:1 | ≥3:1 ✓ |
+| 数字 orange | `#e2973f` | 6.23:1 | ≥3:1 ✓ |
+| 标识符 bright_cyan | `#b9d2da` | 9.49:1 | ≥3:1 ✓ |
 | 函数/语句 blue | `#7e9cc4` | 5.31:1 | ≥3:1 ✓ |
-| 常量/类型 bright_yellow / yellow | `#e6c88c` / `#d9b36c` | 9.28 / 7.58:1 | ≥3:1 ✓ |
-| 错误 bright_red | `#e5897a` | 5.85:1 | ≥3:1 ✓ |
+| 常量/类型 bright_yellow / yellow | `#ecd9a4` / `#dfbe72` | 10.73 / 8.39:1 | ≥3:1 ✓ |
+| 错误 bright_red | `#f39b85` | 7.02:1 | ≥3:1 ✓（另有加粗+下划线冗余） |
 
 编码配色由 Omarchy 从同一份 `colors.toml` 渲染到 Neovim（aether）、VS Code、Helix、终端 ANSI 等，语法色映射见上表。
+
+### 色觉缺陷适配 / Color-vision deficiency (CVD)
+
+红绿色弱（男性约 8%，以 protan/deutan 最常见）眼中，红→深橄榄、绿→暗卡其，红绿对立信息塌缩，只剩**明度**与**蓝黄轴**两个通道可用。本主题的校验方法：用 Machado, Oliveira & Fernandes 2009（IEEE TVCG）的生理模拟矩阵把 17 个语法色投影到色觉缺陷视角，再以 CIEDE2000 计算任意两色的感知距离（工具：`tools/cvd_check.py`）。v2 调色板按 protan 1.0（完全红色盲，最坏情况）校准，四条设计规则：
+
+1. **明度阶梯**：protan 视角下各语法角色的 L\\* 为——关键字 51 → 注释 54 → 危险红 61 → 字符串 62（色相另分离）→ 数字 64 → 函数蓝 65 → 错误 68 → diff 新增 75 → 类型 76 → 内置函数 81 → 参数 84 → 常量 86。高频共现的角色对（类型/数字、关键字/函数、参数/函数）明度差 ≥7。
+2. **字符串与 diff 新增移出红绿混淆区**：v1 的草绿在 protan 眼里与金黄几乎重合（ΔE 1.9，类型 vs 字符串）。v2 改用蓝青系 teal——落在幸存的蓝黄轴上，protan 下靠色相+明度双重分离，正常视觉下与金色类型的区分度反而从 ΔE 16.7 提升到 33.1。
+3. **非颜色冗余**：关键字继承 aether 的加粗+斜体、注释斜体、错误加粗+下划线（Neovim 覆盖见安装说明）。色相失效时仍有字重/下划线作为第二通道。
+4. **蓝蓝灰族保持原位**：蓝黄轴对红绿色弱完全幸存，函数/参数的蓝系不需让位。
+
+实测对比（protan 1.0，CIEDE2000，只列 v1 最差的角色对）：
+
+| 语法角色对 | v1 | v2 |
+|---|---|---|
+| 常量 vs diff 新增 bright_yellow / bright_green | 1.4 | >12 |
+| 类型 vs 字符串 yellow / green | 1.9 | >30 |
+| 注释 vs 危险红 muted / red | 4.0 | 7.5（另有斜体冗余） |
+| 注释 vs 错误 muted / bright_red | 5.2 | 11.1 |
+| 字符串 vs 数字 green / orange | 5.1 | >13 |
+| 类型 vs 数字 yellow / orange | 6.2 | 9.8 |
+| 关键字 vs 函数 bright_magenta / blue | 8.1 | >13（另有加粗冗余） |
+| 正文 vs 参数 foreground / bright_cyan | 8.6 | >13 |
+
+诚实说明（局限）：
+
+- 校准依据是作者本人的 arealme 色觉测试（红低于 7%、绿 15%、蓝 85%，接近完全红色盲），按 Machado protan 1.0 最坏情况设计——比作者实际状况更严苛。
+- 极端 deutan 1.0（绿色盲）模拟下「字符串 vs 关键字」ΔE 4.7 仍偏弱（关键字有加粗冗余补偿）；典型 deutan 0.6 下所有高频语法对 ≥8。tritan 极罕见，未特调。
+- 为兼顾正常视觉，v2 未把任意两色的正常 ΔE 拉满：青 `#7aa6b2` 与蓝 `#7e9cc4` 在正常视觉下 ΔE 9.8，但两者分别作 Special 与函数色，极少相邻出现。
 
 ## 安装 / Install
 
@@ -60,7 +90,8 @@ ember-dusk/
 ├── backgrounds/       # 4 张壁纸，1-*.jpg 为默认壁纸
 ├── preview.png        # omarchy agent look theme 生成预览（布局示意）
 ├── preview-desktop.jpg # 真实桌面实拍（2880×1800，Neovim + btop）
-└── tools/check_contrast.py   # WCAG 对比度校验脚本
+├── tools/check_contrast.py   # WCAG 对比度校验脚本
+└── tools/cvd_check.py        # 色觉缺陷可分辨度校验（Machado 模拟 + CIEDE2000）
 ```
 
 > 本仓库刻意不包含 `neovim.lua`、`vscode.json`、终端配置等文件——Omarchy 从克隆的主题中会丢弃这些并从 `colors.toml` 重新生成。
@@ -69,8 +100,11 @@ ember-dusk/
 
 ```bash
 python3 tools/check_contrast.py colors.toml   # 19 项对比度检查
+python3 tools/cvd_check.py colors.toml        # protan 1.0/0.85 可分辨度逐对检查（SIMS 改 ('deutan',1.0) 测绿色盲）
 omarchy agent look theme ~/.config/omarchy/themes/ember-dusk   # 官方主题预览与校验
 ```
+
+CVD 非颜色冗余（关键字加粗、错误下划线）由 Neovim 侧重叠实现，若在其它编辑器使用，等价配置为：Keyword 加粗，ErrorMsg 加粗+下划线。
 
 ## 壁纸来源 / Wallpaper credits
 
