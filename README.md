@@ -96,6 +96,13 @@ ember-dusk/
 
 > 本仓库刻意不包含 `neovim.lua`、`vscode.json`、终端配置等文件——Omarchy 从克隆的主题中会丢弃这些并从 `colors.toml` 重新生成。
 
+## 登录 / 锁屏 / 开机画面 / -- Boot, Login, Lock
+
+这些画面**自动跟随 `colors.toml`，主题无需（也不应）额外提供文件**：
+
+- **锁屏**（omarchy-shell）：锁屏底色、文字、错误色、边框高亮分别取自 `background` / `foreground` / `red` / `accent`，壁纸即主题的 `backgrounds/1-*.jpg`。由 `omarchy theme set` 渲染进主题目录的 `shell.toml` 提供。
+- **登录屏 / 开机 splash / 关机 splash**：由 `omarchy-theme-set-splash` 从 `colors.toml` 取 `background` / `foreground` / `accent` / `red` 四色写入系统（`/var/lib/omarchy/login/colors` 与 ESP 凭据），Ember Dusk 即 `#2b2620` / `#f0e6d2` / `#d9a870` / `#e68770`。若想四色独立于桌面配色，可在 `colors.toml` 加 `splash_*` 键覆盖（本主题刻意不加，保持一致）。
+
 ## 校验 / Verify
 
 ```bash
