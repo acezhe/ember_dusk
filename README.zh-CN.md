@@ -84,6 +84,13 @@ omarchy theme set "Ember Dusk"
 
 主题会应用到 Omarchy 管理的全部应用（终端、Hyprland 边框、fcitx5 候选框、btop、Neovim、VS Code、Helix、Qt、浏览器色条、shell 提示符等）。
 
+有一个默认行为值得覆盖：shell 官方模板把 Super+Space 菜单 / 程序启动器卡片的描边设成了**前景色**，而窗口边框、浮层、通知用的是主题 **accent** 边框，两者不一致。跑一次小工具对齐（写入机器级覆盖文件 `~/.config/omarchy/shell.toml`，逐键合并、保存即热加载、换主题/重装主题都不丢，重复执行无副作用）：
+
+```bash
+python3 tools/fix_menu_border.py          # 只对齐卡片描边
+python3 tools/fix_menu_border.py --with-selected   # 连选中行描边一起对齐
+```
+
 ## 文件结构 / Layout
 
 ```
@@ -93,7 +100,8 @@ ember_dusk/
 ├── preview.png             # omarchy agent look theme 生成预览（布局示意）
 ├── preview-desktop.jpg     # 真实桌面实拍（2880×1800，Neovim + btop）
 ├── tools/check_contrast.py # WCAG 对比度校验脚本
-└── tools/cvd_check.py      # 色觉缺陷可分辨度校验（Machado 模拟 + CIEDE2000）
+├── tools/cvd_check.py      # 色觉缺陷可分辨度校验（Machado 模拟 + CIEDE2000）
+└── tools/fix_menu_border.py # 把菜单/启动器描边对齐到主题边框
 ```
 
 > 本仓库刻意不包含 `neovim.lua`、`vscode.json`、终端配置等文件——Omarchy 从克隆的主题中会丢弃这些并从 `colors.toml` 重新生成。

@@ -84,6 +84,12 @@ omarchy theme set "Ember Dusk"
 
 The theme applies to everything Omarchy manages: terminal, Hyprland borders, fcitx5 candidate window, btop, Neovim, VS Code, Helix, Qt, browser accent color, shell prompt, and more.
 
+One default worth overriding: Omarchy's stock shell template tints the Super+Space menu / launcher card border with the *foreground* color, while window borders, popups, and notifications use the theme's *accent* border. To align them:
+
+```bash
+python3 tools/fix_menu_border.py   # writes ~/.config/omarchy/shell.toml — idempotent, hot-reloads, survives theme switches
+```
+
 ## Layout
 
 ```
@@ -93,7 +99,8 @@ ember_dusk/
 ├── preview.png              # layout mock from `omarchy agent look theme`
 ├── preview-desktop.jpg      # real desktop screenshot (2880×1800, Neovim + btop)
 ├── tools/check_contrast.py  # WCAG contrast checker
-└── tools/cvd_check.py       # CVD distinguishability checker (Machado simulation + CIEDE2000)
+├── tools/cvd_check.py       # CVD distinguishability checker (Machado simulation + CIEDE2000)
+└── tools/fix_menu_border.py # align menu/launcher border with the theme border
 ```
 
 > This repo deliberately ships no `neovim.lua`, `vscode.json`, or terminal configs — Omarchy discards such files from cloned themes and regenerates everything from `colors.toml`.
