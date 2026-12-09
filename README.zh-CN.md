@@ -32,6 +32,11 @@
 
 ### 对比度实测 / Measured contrast
 
+![Ember Dusk 色板演示](./palette.svg)
+
+*`colors.toml` 全部 25 色的真机演示：文本类颜色直接上屏、背景类颜色作色块衬前景——右列是
+Machado protan 1.0（红色盲最坏情况）模拟。改了调色板后跑 `python3 tools/make_palette.py` 重新生成。*
+
 | 用途 | 颜色 | 对比度 | 要求 |
 |---|---|---|---|
 | 正文 foreground | `#f0e6d2` | 12.10:1 | ≥7:1 ✓ |

@@ -12,6 +12,10 @@ normal install: Omarchy's stock pipeline generates editor colors from
 `colors.toml`, and forcing a theme-shipped editor override onto every user
 would replace that pipeline, not extend it. Install it only if you want it.
 
+> Note: aether's stock styles only *italicize* keywords, and Helix's stock
+> omarchy template adds no weight either — the bold/underline here are
+> explicit overrides set by these files, not inherited editor defaults.
+
 ```bash
 extras/cvd-editor-styles/install.sh              # 安装 / apply
 extras/cvd-editor-styles/install.sh --uninstall  # 移除 / revert

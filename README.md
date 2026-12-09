@@ -32,6 +32,13 @@ Every color in this theme is chosen for a checkable reason, ordered by strength 
 
 ### Measured contrast
 
+![Ember Dusk palette preview](./palette.svg)
+
+*Every `colors.toml` color in real use: text roles as sample text, surface
+roles as background blocks — normal vs Machado protan 1.0 simulation right
+next to it. Regenerate with `python3 tools/make_palette.py` after retuning
+the palette.*
+
 | Role | Color | Contrast | Requirement |
 |---|---|---|---|
 | Body text (foreground) | `#f0e6d2` | 12.10:1 | ≥7:1 ✓ |
