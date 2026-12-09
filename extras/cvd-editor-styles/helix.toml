@@ -1,8 +1,8 @@
-# Ember Dusk theme for Helix. Omarchy's `theme set` copies this file into the
-# generated theme instead of rendering its stock template (a theme-shipped
-# config is never overwritten), so anyone applying the theme gets the CVD
-# redundancies below with no extra setup. The [palette] block mirrors
-# colors.toml — if you retune the palette, update it here too.
+# Ember Dusk theme for Helix — OPTIONAL CVD add-on (see ../README.md).
+# Install with extras/cvd-editor-styles/install.sh; `omarchy theme set` then
+# copies this file into the generated theme instead of rendering its stock
+# template. The [palette] block mirrors colors.toml — if you retune the
+# palette, update it here too.
 #
 # Syntax
 # CVD non-color redundancy: keywords are bold, error scopes are bold +

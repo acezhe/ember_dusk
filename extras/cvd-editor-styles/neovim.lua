@@ -1,13 +1,13 @@
--- Ember Dusk theme spec for Neovim (aether.nvim). Omarchy's `theme set`
--- copies this file into the generated theme instead of rendering its stock
--- template, so anyone applying the theme gets the CVD redundancies below
--- with no extra setup. The colors block mirrors colors.toml — if you retune
--- the palette, update it here too.
+-- Ember Dusk theme spec for Neovim (aether.nvim) — OPTIONAL CVD add-on
+-- (see ../README.md; install via extras/cvd-editor-styles/install.sh).
+-- `omarchy theme set` copies this file into the generated theme instead of
+-- rendering its stock template, adding the CVD redundancies below on top of
+-- the palette. The colors block mirrors colors.toml — if you retune the
+-- palette, update it here too.
 --
--- If you installed via `omarchy theme install` (git clone), Omarchy refuses
--- theme-shipped *.lua files; run the bundled hook once to restore this spec
--- after every theme set:
---   cp hooks/theme-set.d/* ~/.config/omarchy/hooks/theme-set.d/
+-- For themes cloned with `omarchy theme install`, Omarchy discards
+-- top-level *.lua; the hook in ./hooks/theme-set.d/ re-applies this spec
+-- after every theme set (install.sh sets it up).
 return {
   {
     "omacom/aether.nvim",
