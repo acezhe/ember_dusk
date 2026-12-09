@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# ember-dusk: restore the theme's own Neovim spec after a theme set.
+#
+# `omarchy theme install` git-clones the theme, and Omarchy refuses
+# theme-shipped *.lua for git-installed themes, so neovim.lua's CVD styles
+# never reach the generated theme. This hook copies the spec back from the
+# installed repo after every `omarchy theme set`. It is a no-op when the
+# staged file already matches (symlink or manual-copy installs).
+#
+# Install once:  cp hooks/theme-set.d/* ~/.config/omarchy/hooks/theme-set.d/
+set -euo pipefail
+
+theme="${1:-}"
+src="$HOME/.config/omarchy/themes/$theme/neovim.lua"
+dst="$HOME/.local/state/omarchy/current/theme/neovim.lua"
+
+[[ -n $theme && -f $src && -f $dst ]] || exit 0
+cmp -s "$src" "$dst" || cp -- "$src" "$dst"
