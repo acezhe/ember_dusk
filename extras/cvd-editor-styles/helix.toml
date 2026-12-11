@@ -1,38 +1,46 @@
 # Ember Dusk theme for Helix — OPTIONAL CVD add-on (see ../README.md).
 # Install with extras/cvd-editor-styles/install.sh; `omarchy theme set` then
 # copies this file into the generated theme instead of rendering its stock
-# template. The [palette] block mirrors colors.toml — if you retune the
-# palette, update it here too.
+# template. The [palette] and syntax role blocks are generated from
+# colors.toml and gen_styles.py — edit those, not the blocks.
 #
 # Syntax
 # CVD non-color redundancy: keywords are bold, error scopes are bold +
 # underlined, so weight and underline carry the role when hue fails.
-"keyword" = { fg = "color5", modifiers = ["bold"] }
-"keyword.control" = { fg = "color5", modifiers = ["bold", "italic"] }
-"function" = "color4"
-"function.builtin" = "color4"
-"function.macro" = "color5"
-"type" = "color3"
-"type.builtin" = "color5"
+# Generated from the ROLES table in gen_styles.py; do not edit.
+# ember:roles:begin
+"keyword" = { fg = "bright_magenta", modifiers = ["bold"] }
+"keyword.control" = { fg = "bright_magenta", modifiers = ["bold", "italic"] }
+"function" = "blue"
+"function.builtin" = "blue"
+"function.macro" = "bright_magenta"
+"type" = "yellow"
+"type.builtin" = "brown"
+"constant" = "bright_yellow"
+"constant.builtin" = "bright_yellow"
+"boolean" = "bright_yellow"
+"constant.numeric" = "orange"
+"constant.character" = "green"
+"string" = "green"
+"comment" = { fg = "muted", modifiers = ["italic"] }
+"variable" = "foreground"
+"variable.builtin" = "foreground"
+"variable.parameter" = { fg = "cyan", modifiers = ["italic"] }
+"variable.other.member" = "cyan"
+"operator" = "light_fg"
+"markup.raw" = "light_fg"
+# ember:roles:end
+
+# Not in the role table: rare scopes that have no Neovim counterpart, plus
+# the markup/diff/UI sections below.
 "type.enum.variant" = "color6"
 "constructor" = "color4"
-"constant" = "color3"
-"constant.builtin" = "color3"
-"constant.numeric" = "color3"
-"constant.character" = "color6"
 "constant.character.escape" = "color5"
-"string" = "color2"
 "string.regexp" = "color5"
 "string.special" = "color4"
-"comment" = { fg = "color8", modifiers = ["italic"] }
-"variable" = "foreground"
-"variable.parameter" = { fg = "color5", modifiers = ["italic"] }
-"variable.builtin" = "color1"
-"variable.other.member" = "color4"
 "label" = "color4"
 "punctuation" = "color8"
 "punctuation.special" = "color6"
-"operator" = "color6"
 "tag" = "color4"
 "namespace" = { fg = "color3", modifiers = ["italic"] }
 "special" = "color5"
@@ -54,7 +62,6 @@
 "markup.link.url" = { fg = "color4", modifiers = ["italic", "underlined"] }
 "markup.link.text" = "color5"
 "markup.link.label" = "color4"
-"markup.raw" = "color2"
 "markup.quote" = "color5"
 
 # Diff
@@ -126,6 +133,8 @@ info = "color4"
 hint = "color6"
 
 [palette]
+# Generated from colors.toml by gen_styles.py; do not edit.
+# ember:palette:begin
 background = "#2b2620"
 foreground = "#f0e6d2"
 lighter_background = "#3b342a"
@@ -141,3 +150,18 @@ color5 = "#c07ba2"
 color6 = "#7aa6b2"
 color7 = "#f0e6d2"
 color8 = "#8d8164"
+dark_background = "#211d18"
+darker_background = "#171410"
+bright_foreground = "#fbf3e2"
+dark_fg = "#8a7e6c"
+light_fg = "#c9bda5"
+accent = "#d9a870"
+orange = "#e2973f"
+brown = "#a1703f"
+bright_red = "#f39b85"
+bright_yellow = "#ecd9a4"
+bright_green = "#6fc0b0"
+bright_cyan = "#b9d2da"
+bright_blue = "#adc6ee"
+bright_magenta = "#b36a92"
+# ember:palette:end

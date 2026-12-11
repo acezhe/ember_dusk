@@ -38,6 +38,14 @@ case "${1:-}" in
     ;;
   "")
     dir=$(find_theme_dir) || { echo "No ember-dusk theme directory under $USER_THEMES — install the theme first." >&2; exit 1; }
+    # Regenerate the marked blocks from colors.toml so the installed files
+    # never lag a palette retune. The committed copies already work without
+    # python3; this just refreshes them.
+    if command -v python3 >/dev/null 2>&1; then
+      python3 "$HERE/gen_styles.py"
+    else
+      echo "python3 not found; copying the committed generated blocks as-is." >&2
+    fi
     cp "$HERE/neovim.lua" "$HERE/helix.toml" "$dir/"
     mkdir -p "$HOOKS_DIR"
     cp "$HERE/hooks/theme-set.d/cvd-redundancy" "$HOOKS_DIR/"

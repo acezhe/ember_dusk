@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""Generate the CVD editor role mappings from one table.
+
+The palette lives in ../../colors.toml. Every syntax role is assigned a
+palette key exactly once, below, and both editors are rendered from it:
+
+  * neovim.lua  -- the `opts.colors` table and the `on_highlights` role
+                   overrides (between the ember:colors / ember:roles markers)
+  * helix.toml  -- the `[palette]` block and the syntax scopes (between the
+                   ember:palette / ember:roles markers)
+
+Why a table: the theme previously wrote the role mapping three times (README,
+aether overrides, Helix scopes) and they drifted, e.g. parameters were cyan in
+Neovim and magenta in Helix, numbers orange in Neovim and yellow in Helix.
+
+Why these roles (see ../README.md for the longer version):
+  * builtin types (int, str, list) sit on brown, a low-chroma step of the
+    number hue (brown h68 vs orange h70), so an annotation stays quieter than
+    its parameter. dark_fg was tried first and rejected: under protan it is
+    ΔE 3.9 from muted (docstrings/comments), i.e. invisible next to prose;
+    brown scores 8.8 and comments are italic, so the pair stays separable.
+  * operators are light_fg, punctuation rather than a semantic color; cyan is
+    left to parameters so `->` and `n` never share a color. light_fg is also
+    the third text level (inline code), instead of sitting unused.
+  * docstrings are light_fg, not muted: in a lesson file they are reading
+    text (88% of one), and muted is a comment tone. light_fg is the
+    secondary-text tier: still a step below code, but 8.07:1 instead of 3.9,
+    and the stock yellow wall is gone.
+
+Run with no arguments to rewrite both files. `--check` exits non-zero when the
+files are stale (useful in CI). install.sh runs this before copying.
+"""
+import re
+import sys
+import tomllib
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PALETTE = HERE.parents[1] / "colors.toml"
+
+# --- palette keys exposed to Neovim (lua_key = colors.toml key) --------------
+LUA_COLORS = [
+    ("bg", "background"),
+    ("dark_bg", "dark_background"),
+    ("darker_bg", "darker_background"),
+    ("lighter_bg", "lighter_background"),
+    ("fg", "foreground"),
+    ("dark_fg", "dark_foreground"),
+    ("light_fg", "light_foreground"),
+    ("bright_fg", "bright_foreground"),
+    ("muted", "muted"),
+    ("red", "red"),
+    ("yellow", "yellow"),
+    ("orange", "orange"),
+    ("green", "green"),
+    ("cyan", "cyan"),
+    ("blue", "blue"),
+    ("magenta", "magenta"),
+    ("brown", "brown"),
+    ("bright_red", "bright_red"),
+    ("bright_yellow", "bright_yellow"),
+    ("bright_green", "bright_green"),
+    ("bright_cyan", "bright_cyan"),
+    ("bright_blue", "bright_blue"),
+    ("bright_magenta", "bright_magenta"),
+    ("accent", "accent"),
+    ("cursor", "bright_foreground"),
+    ("foreground", "foreground"),
+    ("background", "background"),
+    ("selection", "selection"),
+    ("selection_foreground", "bright_foreground"),
+    ("selection_background", "selection"),
+]
+
+# --- Neovim highlight groups: (capture, palette key, extra styles) ----------
+# The keyword family is one color in every editor; the weight/italic pair is
+# the add-on's non-color redundancy.
+NVIM_ROLES = [
+    ("@keyword", "bright_magenta", ("bold", "italic")),
+    ("@keyword.return", "bright_magenta", ("bold", "italic")),
+    ("@keyword.conditional", "bright_magenta", ("bold", "italic")),
+    ("@keyword.repeat", "bright_magenta", ("bold", "italic")),
+    ("@keyword.exception", "bright_magenta", ("bold", "italic")),
+    ("@keyword.import", "bright_magenta", ("bold", "italic")),
+    ("@keyword.storage", "bright_magenta", ("bold", "italic")),
+    ("@keyword.function", "bright_magenta", ("bold", "italic")),
+    ("@keyword.operator", "bright_magenta", ("bold", "italic")),
+    ("@function", "blue", ("bold",)),
+    ("@function.call", "blue", ("bold",)),
+    ("@function.method", "blue", ("bold",)),
+    ("@function.method.call", "blue", ("bold",)),
+    ("@function.builtin", "blue", ("bold",)),
+    ("@function.macro", "bright_magenta", ()),
+    ("@type", "yellow", ("bold",)),
+    ("@type.definition", "yellow", ("bold",)),
+    ("@type.builtin", "brown", ()),
+    ("@constant", "bright_yellow", ()),
+    ("@constant.builtin", "bright_yellow", ()),
+    ("@boolean", "bright_yellow", ()),
+    ("@number", "orange", ()),
+    ("@number.float", "orange", ()),
+    ("@string", "green", ()),
+    ("@string.documentation", "light_fg", ()),
+    ("@comment", "muted", ("italic",)),
+    ("@variable", "fg", ()),
+    ("@variable.parameter", "cyan", ("italic",)),
+    ("@variable.member", "cyan", ()),
+    ("@operator", "light_fg", ()),
+    ("@markup.raw", "light_fg", ()),
+]
+
+# --- Helix scopes: (scope, palette key, modifiers) --------------------------
+# Colors mirror NVIM_ROLES role for role; weights follow each editor's
+# convention (Helix keeps only keywords bold, Neovim also bolds types and
+# functions through aether's stock styles).
+HELIX_ROLES = [
+    ("keyword", "bright_magenta", ("bold",)),
+    ("keyword.control", "bright_magenta", ("bold", "italic")),
+    ("function", "blue", ()),
+    ("function.builtin", "blue", ()),
+    ("function.macro", "bright_magenta", ()),
+    ("type", "yellow", ()),
+    ("type.builtin", "brown", ()),
+    ("constant", "bright_yellow", ()),
+    ("constant.builtin", "bright_yellow", ()),
+    ("boolean", "bright_yellow", ()),
+    ("constant.numeric", "orange", ()),
+    ("constant.character", "green", ()),
+    ("string", "green", ()),
+    ("comment", "muted", ("italic",)),
+    ("variable", "foreground", ()),
+    ("variable.builtin", "foreground", ()),
+    ("variable.parameter", "cyan", ("italic",)),
+    ("variable.other.member", "cyan", ()),
+    ("operator", "light_fg", ()),
+    ("markup.raw", "light_fg", ()),
+]
+
+HELIX_PALETTE = [
+    ("background", "background"),
+    ("foreground", "foreground"),
+    ("lighter_background", "lighter_background"),
+    ("cursor", "bright_foreground"),
+    ("selection_background", "selection"),
+    ("selection_foreground", "bright_foreground"),
+    ("color0", "background"),
+    ("color1", "red"),
+    ("color2", "green"),
+    ("color3", "yellow"),
+    ("color4", "blue"),
+    ("color5", "magenta"),
+    ("color6", "cyan"),
+    ("color7", "foreground"),
+    ("color8", "muted"),
+    ("dark_background", "dark_background"),
+    ("darker_background", "darker_background"),
+    ("bright_foreground", "bright_foreground"),
+    ("dark_fg", "dark_foreground"),
+    ("light_fg", "light_foreground"),
+    ("accent", "accent"),
+    ("orange", "orange"),
+    ("brown", "brown"),
+    ("bright_red", "bright_red"),
+    ("bright_yellow", "bright_yellow"),
+    ("bright_green", "bright_green"),
+    ("bright_cyan", "bright_cyan"),
+    ("bright_blue", "bright_blue"),
+    ("bright_magenta", "bright_magenta"),
+]
+
+
+def render_lua_colors(pal):
+    out = []
+    for key, src in LUA_COLORS:
+        out.append(f'        {key} = "{pal[src]}",')
+    return out
+
+
+def render_lua_roles():
+    out = []
+    for capture, key, styles in NVIM_ROLES:
+        attrs = [f"fg = _c.{key}"] + [f"{s} = true" for s in styles]
+        out.append(f'        hl["{capture}"] = {{ {", ".join(attrs)} }}')
+    return out
+
+
+def render_helix_palette(pal):
+    out = []
+    for key, src in HELIX_PALETTE:
+        out.append(f'{key} = "{pal[src]}"')
+    return out
+
+
+def render_helix_roles():
+    out = []
+    for scope, key, mods in HELIX_ROLES:
+        if mods:
+            mods_lua = ", ".join(f'"{m}"' for m in mods)
+            out.append(f'"{scope}" = {{ fg = "{key}", modifiers = [{mods_lua}] }}')
+        else:
+            out.append(f'"{scope}" = "{key}"')
+    return out
+
+
+def replace_block(text, begin, end, body):
+    """Replace the lines between two marker lines (markers stay put)."""
+    lines = text.splitlines()
+    try:
+        i = next(n for n, line in enumerate(lines) if line.strip() == begin)
+        j = next(n for n, line in enumerate(lines) if line.strip() == end)
+    except StopIteration:
+        raise SystemExit(f"marker not found: {begin!r} .. {end!r}")
+    if j <= i:
+        raise SystemExit(f"markers out of order: {begin!r} .. {end!r}")
+    return "\n".join(lines[: i + 1] + body + lines[j:]) + "\n"
+
+
+def main():
+    pal = tomllib.loads(PALETTE.read_text())
+    lua_path = HERE / "neovim.lua"
+    helix_path = HERE / "helix.toml"
+
+    lua = lua_path.read_text()
+    lua = replace_block(lua, "-- ember:colors:begin", "-- ember:colors:end",
+                        render_lua_colors(pal))
+    lua = replace_block(lua, "-- ember:roles:begin", "-- ember:roles:end",
+                        render_lua_roles())
+
+    helix = helix_path.read_text()
+    helix = replace_block(helix, "# ember:roles:begin", "# ember:roles:end",
+                          render_helix_roles())
+    helix = replace_block(helix, "# ember:palette:begin", "# ember:palette:end",
+                          render_helix_palette(pal))
+
+    check = "--check" in sys.argv[1:]
+    stale = []
+    for path, text in ((lua_path, lua), (helix_path, helix)):
+        old = path.read_text()
+        if old == text:
+            continue
+        stale.append(path.name)
+        if not check:
+            path.write_text(text)
+
+    if check and stale:
+        print("stale: " + ", ".join(stale) + " (run gen_styles.py)")
+        raise SystemExit(1)
+    if not check:
+        print("updated: " + (", ".join(stale) if stale else "nothing (already current)"))
+
+
+if __name__ == "__main__":
+    main()

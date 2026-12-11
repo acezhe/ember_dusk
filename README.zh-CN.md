@@ -39,27 +39,31 @@ Machado protan 1.0（红色盲最坏情况）模拟。改了调色板后跑 `pyt
 
 | 用途 | 颜色 | 对比度 | 要求 |
 |---|---|---|---|
-| 正文 foreground | `#f0e6d2` | 12.10:1 | ≥7:1 ✓ |
+| 正文/标识符 foreground | `#f0e6d2` | 12.10:1 | ≥7:1 ✓ |
 | 亮正文 bright_foreground | `#fbf3e2` | 13.58:1 | ≥7:1 ✓ |
-| 注释/次级文字 muted | `#8d8164` | 3.34:1 | ≥3:1 ✓（v2 略压暗，为拉开 protan 明度阶梯，见下节） |
-| 关键字 bright_magenta | `#b36a92` | 3.85:1 | ≥3:1 ✓（可选 extras 提供加粗） |
+| 次级文字/docstring/运算符/行内代码 light_foreground | `#c9bda5` | 8.07:1 | ≥7:1 ✓ |
+| 注释 muted | `#8d8164` | 3.90:1 | ≥3:1 ✓（斜体） |
+| 关键字 bright_magenta | `#b36a92` | 3.85:1 | ≥3:1 ✓（可选 extras 提供加粗+斜体） |
 | 字符串 green | `#4f9f8f` | 4.77:1 | ≥3:1 ✓ |
 | 数字 orange | `#e2973f` | 6.23:1 | ≥3:1 ✓ |
-| 标识符 bright_cyan | `#b9d2da` | 9.49:1 | ≥3:1 ✓ |
-| 函数/语句 blue | `#7e9cc4` | 5.31:1 | ≥3:1 ✓ |
+| 内置类型 brown | `#a1703f` | 3.50:1 | ≥3:1 ✓ |
+| 参数 cyan | `#7aa6b2` | 5.66:1 | ≥3:1 ✓ |
+| 函数 blue | `#7e9cc4` | 5.31:1 | ≥3:1 ✓ |
 | 常量/类型 bright_yellow / yellow | `#ecd9a4` / `#dfbe72` | 10.73 / 8.39:1 | ≥3:1 ✓ |
 | 错误 bright_red | `#f39b85` | 7.02:1 | ≥3:1 ✓（可选 extras 提供加粗+下划线） |
 
-编码配色由 Omarchy 从同一份 `colors.toml` 渲染到 Neovim（aether）、VS Code、Helix、终端 ANSI 等，语法色映射见上表。
+编码配色由 Omarchy 从同一份 `colors.toml` 渲染到 Neovim（aether）、VS Code、Helix、终端 ANSI 等。可选 extras 在 Neovim 与 Helix 中实现上表的角色分配（docstring 一处有意偏离）；默认模板为近似映射。
 
 ### 色觉缺陷适配 / Color-vision deficiency (CVD)
 
 红绿色弱（男性约 8%，以 protan/deutan 最常见）眼中，红→深橄榄、绿→暗卡其，红绿对立信息塌缩，只剩**明度**与**蓝黄轴**两个通道可用。本主题的校验方法：用 Machado, Oliveira & Fernandes 2009（IEEE TVCG）的生理模拟矩阵把 17 个语法色投影到色觉缺陷视角，再以 CIEDE2000 计算任意两色的感知距离（工具：`tools/cvd_check.py`）。v2 调色板按 protan 1.0（完全红色盲，最坏情况）校准，四条设计规则：
 
-1. **明度阶梯**：protan 视角下各语法角色的 L\* 为——关键字 51 → 注释 54 → 危险红 61 → 字符串 62（色相另分离）→ 数字 64 → 函数蓝 65 → 错误 68 → diff 新增 75 → 类型 76 → 内置函数 81 → 参数 84 → 常量 86。高频共现的角色对（类型/数字、关键字/函数、参数/函数）明度差 ≥7。
+1. **明度阶梯**：protan 视角下各语法角色的 L\* 为——内置类型 49 → 关键字 51 → 注释 54 → 危险红 61 → 字符串 62（色相另分离）→ 数字 64 → 函数蓝 65 → 参数 67 → 错误 68 → diff 新增 75 → 类型 76 → 常量 86。高频共现的角色对（类型/数字、关键字/函数、参数/函数）明度差 ≥7。
 2. **字符串与 diff 新增移出红绿混淆区**：v1 的草绿在 protan 眼里与金黄几乎重合（ΔE 1.9，类型 vs 字符串）。v2 改用蓝青系 teal——落在幸存的蓝黄轴上，protan 下靠色相+明度双重分离，正常视觉下与金色类型的区分度反而从 ΔE 16.7 提升到 33.1。
 3. **非颜色冗余（可选的第二通道）**：调色板已校准为可独立工作——这就是主题的 CVD 答案。若还想要字重/形状线索（关键字加粗+斜体、注释斜体、错误加粗+下划线），一条命令即可为 Neovim 与 Helix 叠加 [`extras/cvd-editor-styles/`](./extras/cvd-editor-styles/)。
 4. **蓝蓝灰族保持原位**：蓝黄轴对红绿色弱完全幸存，函数/参数的蓝系不需让位。
+
+一处有意取舍：docstring 是学习者真正阅读的正文，所以给它次级文字层（`light_foreground`，8.07:1），而不是注释层——原来的黄色会让长篇 docstring 变成一整堵单色墙，而 muted（3.9:1）对要读的文字太暗。代码正文仍是 foreground，注释仍是 muted。
 
 实测对比（protan 1.0，CIEDE2000，只列 v1 最差的角色对）：
 
@@ -71,14 +75,15 @@ Machado protan 1.0（红色盲最坏情况）模拟。改了调色板后跑 `pyt
 | 注释 vs 错误 muted / bright_red | 5.2 | 11.1 |
 | 字符串 vs 数字 green / orange | 5.1 | >13 |
 | 类型 vs 数字 yellow / orange | 6.2 | 9.8 |
-| 关键字 vs 函数 bright_magenta / blue | 8.1 | >13（可选 extras 提供加粗） |
-| 正文 vs 参数 foreground / bright_cyan | 8.6 | >13 |
+| 关键字 vs 函数 bright_magenta / blue | 8.1 | >13（可选 extras 提供加粗+斜体） |
+| 正文 vs 参数 foreground / cyan | 8.6 | >13 |
 
 诚实说明（局限）：
 
 - 校准依据是作者本人的 arealme 色觉测试（红低于 7%、绿 15%、蓝 85%，接近完全红色盲），按 Machado protan 1.0 最坏情况设计——比作者实际状况更严苛。
 - 极端 deutan 1.0（绿色盲）模拟下「字符串 vs 关键字」ΔE 4.7 仍偏弱（可叠加可选 extras 的加粗补偿）；典型 deutan 0.6 下所有高频语法对 ≥8。tritan 极罕见，未特调。
-- 为兼顾正常视觉，v2 未把任意两色的正常 ΔE 拉满：青 `#7aa6b2` 与蓝 `#7e9cc4` 在正常视觉下 ΔE 9.8，但两者分别作 Special 与函数色，极少相邻出现。
+- 为兼顾正常视觉，v2 未把任意两色的正常 ΔE 拉满：青 `#7aa6b2` 与蓝 `#7e9cc4` 的 protan ΔE 为 8.4，而两者会在签名里相邻（`f(x: int)`）；可选 extras 的函数加粗是冗余线索。
+- 一对中性色高于主题承诺的 ΔE 7、但低于检查器更严的 12：次级文字（docstring/运算符/行内代码）vs 正文，protan ΔE 9.9（`light_foreground` vs `foreground`；正常视觉明度差 14.7）。实际排版与字重会进一步分开它们。
 
 ## 安装 / Install
 
@@ -89,7 +94,7 @@ omarchy theme set "Ember Dusk"
 
 这就是安装的全部——所有颜色的每一处输出都由 `colors.toml` 生成，包括 CVD 校准过的调色板（见 [CVD](#色觉缺陷适配--color-vision-deficiency-cvd)）。无需其它步骤。
 
-可选：[`extras/cvd-editor-styles/`](./extras/cvd-editor-styles/) 可在 Neovim 与 Helix 上叠加加粗/下划线等非颜色线索。它是有意独立的附加包，不属于主题本体——调色板本身就是 CVD 解决方案。
+可选：[`extras/cvd-editor-styles/`](./extras/cvd-editor-styles/) 可在 Neovim 与 Helix 上叠加加粗/斜体/下划线等非颜色线索。它是有意独立的附加包，不属于主题本体——调色板本身就是 CVD 解决方案。
 
 主题会应用到 Omarchy 管理的全部应用（终端、Hyprland 边框、fcitx5 候选框、btop、Neovim、VS Code、Helix、Qt、浏览器色条、shell 提示符等）。
 

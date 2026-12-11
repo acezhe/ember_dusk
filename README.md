@@ -41,27 +41,31 @@ the palette.*
 
 | Role | Color | Contrast | Requirement |
 |---|---|---|---|
-| Body text (foreground) | `#f0e6d2` | 12.10:1 | ≥7:1 ✓ |
+| Body text / identifiers (foreground) | `#f0e6d2` | 12.10:1 | ≥7:1 ✓ |
 | Bright text (bright_foreground) | `#fbf3e2` | 13.58:1 | ≥7:1 ✓ |
-| Comments / secondary text (muted) | `#8d8164` | 3.34:1 | ≥3:1 ✓ (dimmed slightly in v2 to widen the protan lightness ladder — see below) |
-| Keywords (bright_magenta) | `#b36a92` | 3.85:1 | ≥3:1 ✓ (bold via the optional extras) |
+| Secondary text / docstrings / operators / inline code (light_foreground) | `#c9bda5` | 8.07:1 | ≥7:1 ✓ |
+| Comments (muted) | `#8d8164` | 3.90:1 | ≥3:1 ✓ (italic) |
+| Keywords (bright_magenta) | `#b36a92` | 3.85:1 | ≥3:1 ✓ (bold + italic via the optional extras) |
 | Strings (green) | `#4f9f8f` | 4.77:1 | ≥3:1 ✓ |
 | Numbers (orange) | `#e2973f` | 6.23:1 | ≥3:1 ✓ |
-| Identifiers (bright_cyan) | `#b9d2da` | 9.49:1 | ≥3:1 ✓ |
-| Functions / statements (blue) | `#7e9cc4` | 5.31:1 | ≥3:1 ✓ |
+| Builtin types (brown) | `#a1703f` | 3.50:1 | ≥3:1 ✓ |
+| Parameters (cyan) | `#7aa6b2` | 5.66:1 | ≥3:1 ✓ |
+| Functions (blue) | `#7e9cc4` | 5.31:1 | ≥3:1 ✓ |
 | Constants / types (bright_yellow / yellow) | `#ecd9a4` / `#dfbe72` | 10.73 / 8.39:1 | ≥3:1 ✓ |
 | Errors (bright_red) | `#f39b85` | 7.02:1 | ≥3:1 ✓ (bold + underline via the optional extras) |
 
-Omarchy renders every coding color from this single `colors.toml` into Neovim (aether), VS Code, Helix, terminal ANSI, and more; the syntax mapping is the table above.
+Omarchy renders every coding color from this single `colors.toml` into Neovim (aether), VS Code, Helix, terminal ANSI, and more. The optional extras implement the role assignment above in Neovim and Helix (one deliberate deviation: docstrings ride the secondary-text tier); the stock templates approximate it.
 
 ### Color-vision deficiency (CVD)
 
 Through red-green CVD eyes (~8% of males; protan/deutan are the most common), red collapses to dark olive and green to dark khaki — the red–green opponent channel is lost, leaving only **lightness** and the **blue–yellow axis**. Verification method: project all 17 syntax colors through the Machado, Oliveira & Fernandes 2009 (IEEE TVCG) simulation matrices, then compute the CIEDE2000 perceptual distance for every pair (tool: `tools/cvd_check.py`). The v2 palette is calibrated against protan 1.0 (complete protanopia, the worst case), following four design rules:
 
-1. **Lightness ladder**: L\* under protan per syntax role — keyword 51 → comment 54 → danger red 61 → string 62 (hue separates it further) → number 64 → function blue 65 → error 68 → diff-add 75 → type 76 → builtin 81 → parameter 84 → constant 86. Roles that frequently co-occur (type/number, keyword/function, parameter/function) differ by ≥7 in L\*.
+1. **Lightness ladder**: L\* under protan per syntax role — builtin 49 → keyword 51 → comment 54 → danger red 61 → string 62 (hue separates it further) → number 64 → function blue 65 → parameter 67 → error 68 → diff-add 75 → type 76 → constant 86. Roles that frequently co-occur (type/number, keyword/function, parameter/function) differ by ≥7 in L\*.
 2. **Strings and diff-add moved out of the red-green confusion zone**: v1's grass green was nearly indistinguishable from golden yellow under protan (ΔE 1.9, type vs string). v2 uses teal instead — it sits on the surviving blue–yellow axis, separating from gold by both hue and lightness under protan; under normal vision its distance from golden yellow actually *grew*, from ΔE 16.7 to 33.1.
 3. **Non-color redundancy (optional second channel)**: the palette is calibrated to stand alone — that is the theme's CVD answer. For anyone who also wants weight/shape cues (bold + italic keywords, italic comments, bold + underlined errors), [`extras/cvd-editor-styles/`](./extras/cvd-editor-styles/) layers them onto Neovim and Helix in one command.
 4. **The blue / blue-gray family stays put**: the blue–yellow axis survives red-green CVD completely, so function and parameter blues need no concessions.
+
+One deliberate trade: docstrings are prose, so they get the secondary-text tier (`light_foreground`, 8.07:1) rather than the comment band. The stock yellow made a lesson file's long docstrings a wall of one hue, and muted (3.9:1) is too dim for text you actually read; code stays at foreground, comments at muted.
 
 Measured comparison (protan 1.0, CIEDE2000; only v1's worst role pairs listed):
 
@@ -73,14 +77,15 @@ Measured comparison (protan 1.0, CIEDE2000; only v1's worst role pairs listed):
 | comment vs error (muted / bright_red) | 5.2 | 11.1 |
 | string vs number (green / orange) | 5.1 | >13 |
 | type vs number (yellow / orange) | 6.2 | 9.8 |
-| keyword vs function (bright_magenta / blue) | 8.1 | >13 (bold via the optional extras) |
-| body text vs parameter (foreground / bright_cyan) | 8.6 | >13 |
+| keyword vs function (bright_magenta / blue) | 8.1 | >13 (bold + italic via the optional extras) |
+| body text vs parameter (foreground / cyan) | 8.6 | >13 |
 
 Honest limitations:
 
 - Calibration is anchored to the author's own arealme color-vision test (red below 7%, green 15%, blue 85% — close to complete protanopia), then designed to the Machado protan 1.0 worst case — harsher than the author's actual condition.
 - Under an extreme deutan 1.0 simulation, "string vs keyword" at ΔE 4.7 is still weak (compensated by the keyword's bold); under a typical deutan 0.6, every high-frequency pair scores ≥8. Tritan is rare enough that it was not special-cased.
-- To stay pleasant for normal vision, v2 does not maximize normal-vision ΔE for every pair: cyan `#7aa6b2` vs blue `#7e9cc4` scores ΔE 9.8, but they serve as the Special and function colors — almost never adjacent.
+- To stay pleasant for normal vision, v2 does not maximize normal-vision ΔE for every pair: cyan `#7aa6b2` vs blue `#7e9cc4` scores ΔE 8.4, and the two meet in a signature (`f(x: int)`); bold function names in the optional extras are the redundant cue.
+- One neutral pair sits above the theme's ΔE 7 floor but below the checker's stricter 12: secondary text (docstrings, operators, inline code) vs body text, 9.9 under protan (`light_foreground` vs `foreground`; a 14.7 L\* step in normal vision). Layout and weight separate them in practice.
 
 ## Install
 
