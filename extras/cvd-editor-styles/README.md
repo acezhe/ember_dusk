@@ -9,16 +9,15 @@ This add-on adds a **second, optional channel** on top of the palette — weight
 and shape cues: bold + italic keywords, bold warnings, bold + underlined
 errors. It also implements the palette's intended role assignment from one
 table (`gen_styles.py`): the keyword family is one color (`in` / `and` / `or`
-included), builtin types step down to brown, operators move from cyan to the
-neutral third text level, inline code joins them there, and docstrings take the
-dim step of the string family — so `x: int` stops shouting louder than `x`.
+included), builtin types step down to brown, operators move to the body text
+color, inline code keeps the neutral third text level, and docstrings share the
+string color — so `x: int` stops shouting louder than `x`.
 
-Comments drop from the old saturated olive to a neutral warm gray (`#86807a`,
-3.84:1), so the quiet tier reads as quieter instead of as dimmed prose.
-Strings take the bright tier (`bright_green`, 7.03:1) with docstrings one step
-down in the same family (`green`, 4.77:1) — where the stock template puts
-them, and the CVD trade holds: a true mid-tone green collapses into the number
-orange under protan (ΔE 2.7), while the bright teal keeps 23.0 from numbers.
+Comments drop from the old saturated olive to a neutral warm gray (`#7d7a75`,
+3.51:1), so the quiet tier reads as quieter instead of as dimmed prose.
+Strings take a true green (`bright_green`, 6.73:1), and the number orange is
+deepened (`#c78a3b`) so the two separate under protan: ΔE 16.1, against 5.1 for
+v1's bright-orange pairing.
 
 How far this rides Omarchy's own pipeline: **Helix needs no install** — the
 repo ships `helix.toml` at its root, Omarchy stages colour-only files with the

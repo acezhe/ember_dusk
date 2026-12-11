@@ -26,18 +26,18 @@ return {
         dark_fg = "#8a7e6c",
         light_fg = "#c9bda5",
         bright_fg = "#fbf3e2",
-        muted = "#86807a",
+        muted = "#7d7a75",
         red = "#e68770",
-        yellow = "#dfbe72",
-        orange = "#e2973f",
+        yellow = "#d8c477",
+        orange = "#c78a3b",
         green = "#4f9f8f",
-        cyan = "#7aa6b2",
+        cyan = "#7aa9a9",
         blue = "#7e9cc4",
         magenta = "#c07ba2",
         brown = "#a1703f",
         bright_red = "#f39b85",
         bright_yellow = "#ecd9a4",
-        bright_green = "#6fc0b0",
+        bright_green = "#85ba90",
         bright_cyan = "#b9d2da",
         bright_blue = "#adc6ee",
         bright_magenta = "#b36a92",
@@ -61,9 +61,10 @@ return {
       },
 
       on_highlights = function(hl, _c)
-        -- Signature roles (builtin type below parameter, neutral operators,
-        -- docstrings on the secondary-text tier) live in one table in gen_styles.py, which also
-        -- feeds helix.toml. See ../README.md for the rationale.
+        -- Signature roles (builtin type below parameter, operators at text
+        -- color, docstrings at string color) live in one table in
+        -- gen_styles.py, which also feeds helix.toml. See ../README.md for the
+        -- rationale.
         -- ember:roles:begin
         hl["@keyword"] = { fg = _c.bright_magenta, bold = true, italic = true }
         hl["@keyword.return"] = { fg = _c.bright_magenta, bold = true, italic = true }
@@ -83,18 +84,18 @@ return {
         hl["@type"] = { fg = _c.yellow, bold = true }
         hl["@type.definition"] = { fg = _c.yellow, bold = true }
         hl["@type.builtin"] = { fg = _c.brown }
-        hl["@constant"] = { fg = _c.bright_yellow }
-        hl["@constant.builtin"] = { fg = _c.bright_yellow }
-        hl["@boolean"] = { fg = _c.bright_yellow }
+        hl["@constant"] = { fg = _c.orange }
+        hl["@constant.builtin"] = { fg = _c.orange }
+        hl["@boolean"] = { fg = _c.orange }
         hl["@number"] = { fg = _c.orange }
         hl["@number.float"] = { fg = _c.orange }
         hl["@string"] = { fg = _c.bright_green }
-        hl["@string.documentation"] = { fg = _c.green }
+        hl["@string.documentation"] = { fg = _c.bright_green }
         hl["@comment"] = { fg = _c.muted, italic = true }
         hl["@variable"] = { fg = _c.fg }
         hl["@variable.parameter"] = { fg = _c.bright_cyan }
         hl["@variable.member"] = { fg = _c.cyan }
-        hl["@operator"] = { fg = _c.light_fg }
+        hl["@operator"] = { fg = _c.fg }
         hl["@markup.raw"] = { fg = _c.light_fg }
         -- ember:roles:end
 

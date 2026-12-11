@@ -22,23 +22,24 @@ Why these roles (see ../README.md for the longer version):
   * builtin types (int, str, list) sit on brown, a low-chroma step of the
     number hue (brown h68 vs orange h70), so an annotation stays quieter than
     its parameter. dark_fg was tried first and rejected: under protan it is
-    ΔE 3.9 from muted (docstrings/comments), i.e. invisible next to prose;
+    ΔE 3.9 from muted (comments), i.e. invisible next to prose;
     brown scores 8.8 and comments are italic, so the pair stays separable.
-  * operators are light_fg, punctuation rather than a semantic color; the
-    cyan family is left to parameters and members so `->` and `n` never share
-    a color. light_fg is also
-    the third text level (inline code), instead of sitting unused.
+  * operators are fg, punctuation rather than a semantic color, which is also
+    what stock themes do; light_fg stays on the inline-code tier so it does
+    not sit unused.
   * comments are a neutral warm gray: the old muted was a saturated olive
     (C 17, h 91) sitting on the body-text hue, so it read as dimmed prose
     instead of a quieter tier. Stock themes keep comments at C < 7 or on a
-    cool hue, which is what muted now measures.
-  * strings take the bright tier (bright_green) and docstrings sit one step
-    down in the same family (green): a mid-tone string at L* 60 has the same
-    weight as comments, 6 L* away, while stock themes put 20-40 L* between
-    them. Teal, not a true green, is still the protan-safe choice: a true
-    green collapses into the number orange (deltaE 2.7) under protan, while
-    teal desaturates to neutral and keeps deltaE 23 from numbers and 11 from
-    parameters. The docstring step keeps its own pair at 9.5.
+    cool hue, which is what muted now measures (C 2, h 84).
+  * strings are a true green (bright_green, h 143, L* 72) and docstrings share
+    it: a docstring is a string literal, and the two stop being a pair that
+    reads as "two greens". A green is only safe because the number moved down
+    to a deeper orange (h 70, L* 62): string/number is 16.1 under protan,
+    where the earlier teal/no-green choice was made against a much yellower
+    orange. Comments stay 21.2 away from strings.
+  * constants and booleans use the number color instead of their own cream
+    step: stock themes fold them into the numeric family, and the old cream
+    sat 5.1 from the type yellow under protan, i.e. a duplicate.
 
 Run with no arguments to rewrite both files. `--check` exits non-zero when the
 files are stale (useful in CI).
@@ -107,18 +108,18 @@ NVIM_ROLES = [
     ("@type", "yellow", ("bold",)),
     ("@type.definition", "yellow", ("bold",)),
     ("@type.builtin", "brown", ()),
-    ("@constant", "bright_yellow", ()),
-    ("@constant.builtin", "bright_yellow", ()),
-    ("@boolean", "bright_yellow", ()),
+    ("@constant", "orange", ()),
+    ("@constant.builtin", "orange", ()),
+    ("@boolean", "orange", ()),
     ("@number", "orange", ()),
     ("@number.float", "orange", ()),
     ("@string", "bright_green", ()),
-    ("@string.documentation", "green", ()),
+    ("@string.documentation", "bright_green", ()),
     ("@comment", "muted", ("italic",)),
     ("@variable", "fg", ()),
     ("@variable.parameter", "bright_cyan", ()),
     ("@variable.member", "cyan", ()),
-    ("@operator", "light_fg", ()),
+    ("@operator", "fg", ()),
     ("@markup.raw", "light_fg", ()),
 ]
 
@@ -134,9 +135,9 @@ HELIX_ROLES = [
     ("function.macro", "bright_magenta", ()),
     ("type", "yellow", ()),
     ("type.builtin", "brown", ()),
-    ("constant", "bright_yellow", ()),
-    ("constant.builtin", "bright_yellow", ()),
-    ("boolean", "bright_yellow", ()),
+    ("constant", "orange", ()),
+    ("constant.builtin", "orange", ()),
+    ("boolean", "orange", ()),
     ("constant.numeric", "orange", ()),
     ("constant.character", "bright_green", ()),
     ("string", "bright_green", ()),
@@ -145,7 +146,7 @@ HELIX_ROLES = [
     ("variable.builtin", "foreground", ()),
     ("variable.parameter", "bright_cyan", ()),
     ("variable.other.member", "cyan", ()),
-    ("operator", "light_fg", ()),
+    ("operator", "foreground", ()),
     ("markup.raw", "light_fg", ()),
 ]
 
