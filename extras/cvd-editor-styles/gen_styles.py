@@ -20,7 +20,7 @@ Neovim and magenta in Helix, numbers orange in Neovim and yellow in Helix.
 
 Why these roles (see ../README.md for the longer version):
   * builtin types (int, str, list) sit on brown, a low-chroma step of the
-    literal hue (brown h67 vs orange h69), so an annotation stays quieter than
+    literal hue (brown h67 vs orange h68), so an annotation stays quieter than
     its parameter. dark_fg was tried first and rejected: under protan it is
     ΔE 3.9 from muted (comments), i.e. invisible next to prose;
     brown scores 8.8 and comments are italic, so the pair stays separable.
@@ -31,15 +31,19 @@ Why these roles (see ../README.md for the longer version):
     (C 17, h 91) sitting on the body-text hue, so it read as dimmed prose
     instead of a quieter tier. Stock themes keep comments at C < 7 or on a
     cool hue, which is what muted now measures (C 2, h 84).
-  * strings and docstrings are gold (orange, h 69, C 42, L* 60). A docstring
+  * strings and docstrings are green (bright_green, h 151, C 42, L* 68). A docstring
     sits beside variables and parameters, not beside other strings, so it takes
-    the string color; in green it read as "another variable" (DeltaE 9.7 from
-    body text under protan). Gold puts it 28.2 from body text and 19.0 from
-    comments, the two things it actually sits beside.
-  * numbers, booleans and constants take bright_green (h 151, L* 72): values
-    without quotes, 14.0 from the gold of quoted text. Their weak pairs are the
-    annotation yellow (7.6) and the error red (7.7); both keep redundancy
-    outside colour, numbers by their digit glyphs, errors by bold + underline.
+    the string color; under protan it is 16.9 from body text and 21.1 from
+    comments, the two things it actually sits beside. In the earlier gold
+    version the docstring sat 16.6 from comments but a gold string sat 4.5 from
+    the error red, which is why the gold moved off the strings.
+  * numbers, booleans and constants take orange (h 68, C 62, L* 64): values
+    without quotes. The step is saturated amber, not the muted gold it
+    replaces, and the chroma is load-bearing: the muted gold sat 4.5 from the
+    error red under protan, the amber holds 13.8 and 12.9 from error and danger
+    red. Its tight pairs are the annotation yellow (14.7 protan / 11.3 deutan)
+    and the error red under deutan (9.7); type is bold and errors carry weight
+    plus underline in this add-on.
   * functions use `violet` (h 305, C 51): under protan/deutan the surviving
     blue-yellow band has no free hue left for an identifier color, so the one
     saturated cool hue goes to short, bold tokens, and parameters move to a
@@ -116,13 +120,13 @@ NVIM_ROLES = [
     ("@type", "yellow", ("bold",)),
     ("@type.definition", "yellow", ("bold",)),
     ("@type.builtin", "brown", ()),
-    ("@constant", "bright_green", ()),
-    ("@constant.builtin", "bright_green", ()),
-    ("@boolean", "bright_green", ()),
-    ("@number", "bright_green", ()),
-    ("@number.float", "bright_green", ()),
-    ("@string", "orange", ()),
-    ("@string.documentation", "orange", ()),
+    ("@constant", "orange", ()),
+    ("@constant.builtin", "orange", ()),
+    ("@boolean", "orange", ()),
+    ("@number", "orange", ()),
+    ("@number.float", "orange", ()),
+    ("@string", "bright_green", ()),
+    ("@string.documentation", "bright_green", ()),
     ("@comment", "muted", ("italic",)),
     ("@variable", "fg", ()),
     ("@variable.parameter", "blue", ()),
@@ -143,12 +147,12 @@ HELIX_ROLES = [
     ("function.macro", "bright_magenta", ()),
     ("type", "yellow", ()),
     ("type.builtin", "brown", ()),
-    ("constant", "bright_green", ()),
-    ("constant.builtin", "bright_green", ()),
-    ("boolean", "bright_green", ()),
-    ("constant.numeric", "bright_green", ()),
-    ("constant.character", "orange", ()),
-    ("string", "orange", ()),
+    ("constant", "orange", ()),
+    ("constant.builtin", "orange", ()),
+    ("boolean", "orange", ()),
+    ("constant.numeric", "orange", ()),
+    ("constant.character", "bright_green", ()),
+    ("string", "bright_green", ()),
     ("comment", "muted", ("italic",)),
     ("variable", "foreground", ()),
     ("variable.builtin", "foreground", ()),

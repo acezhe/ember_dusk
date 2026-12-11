@@ -29,7 +29,7 @@ return {
         muted = "#7d7a75",
         red = "#e68770",
         yellow = "#d8c477",
-        orange = "#bd854b",
+        orange = "#d98a2f",
         green = "#4f9f8f",
         cyan = "#4cbbc8",
         blue = "#a0cafe",
@@ -37,7 +37,7 @@ return {
         brown = "#9a6b3d",
         bright_red = "#d97c68",
         bright_yellow = "#ecd9a4",
-        bright_green = "#74c08a",
+        bright_green = "#66b57f",
         bright_cyan = "#b9d2da",
         bright_blue = "#adc6ee",
         bright_magenta = "#c07ba2",
@@ -85,13 +85,13 @@ return {
         hl["@type"] = { fg = _c.yellow, bold = true }
         hl["@type.definition"] = { fg = _c.yellow, bold = true }
         hl["@type.builtin"] = { fg = _c.brown }
-        hl["@constant"] = { fg = _c.bright_green }
-        hl["@constant.builtin"] = { fg = _c.bright_green }
-        hl["@boolean"] = { fg = _c.bright_green }
-        hl["@number"] = { fg = _c.bright_green }
-        hl["@number.float"] = { fg = _c.bright_green }
-        hl["@string"] = { fg = _c.orange }
-        hl["@string.documentation"] = { fg = _c.orange }
+        hl["@constant"] = { fg = _c.orange }
+        hl["@constant.builtin"] = { fg = _c.orange }
+        hl["@boolean"] = { fg = _c.orange }
+        hl["@number"] = { fg = _c.orange }
+        hl["@number.float"] = { fg = _c.orange }
+        hl["@string"] = { fg = _c.bright_green }
+        hl["@string.documentation"] = { fg = _c.bright_green }
         hl["@comment"] = { fg = _c.muted, italic = true }
         hl["@variable"] = { fg = _c.fg }
         hl["@variable.parameter"] = { fg = _c.blue }

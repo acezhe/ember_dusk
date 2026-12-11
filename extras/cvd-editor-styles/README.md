@@ -1,7 +1,7 @@
 # CVD Editor Styles (optional) · CVD 编辑器样式（可选）
 
 **The theme solves color-vision deficiency with color**: `colors.toml` is
-calibrated against the Machado protan 1.0 simulation (ΔE ≥ 7 for every
+calibrated against the Machado protan 1.0 simulation (ΔE ≥ 9 for every
 high-frequency syntax pair, see the [CVD section](../../README.md#color-vision-deficiency-cvd)).
 Applying the theme is all it takes.
 
@@ -16,10 +16,10 @@ never reads as a variable, and `x: int` stops shouting louder than `x`.
 
 Comments drop from the old saturated olive to a neutral warm gray (`#7d7a75`,
 3.51:1), so the quiet tier reads as quieter instead of as dimmed prose.
-Quoted literals are gold (`orange` `#bd854b`, 4.73:1) and numbers take the
-green (`bright_green` `#74c08a`, 6.89:1): string vs number is ΔE 14.5 under
-protan, string vs variable 28.2, string vs comment 19.0. Docstrings share the
-string gold, so an f-string interpolation stays legible and a docstring no
+Quoted literals are green (`bright_green` `#66b57f`, 6.05:1) and numbers take
+the saturated amber (`orange` `#d98a2f`, 5.44:1): string vs number is ΔE 13.6
+under protan, string vs variable 16.9, string vs comment 21.1. Docstrings share
+the string green, so an f-string interpolation stays legible and a docstring no
 longer reads as dimmed prose.
 
 How far this rides Omarchy's own pipeline: **Helix needs no install** — the
