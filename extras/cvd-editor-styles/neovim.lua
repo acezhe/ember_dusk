@@ -85,13 +85,13 @@ return {
         hl["@type"] = { fg = _c.yellow, bold = true }
         hl["@type.definition"] = { fg = _c.yellow, bold = true }
         hl["@type.builtin"] = { fg = _c.brown }
-        hl["@constant"] = { fg = _c.orange }
-        hl["@constant.builtin"] = { fg = _c.orange }
-        hl["@boolean"] = { fg = _c.orange }
-        hl["@number"] = { fg = _c.orange }
-        hl["@number.float"] = { fg = _c.orange }
-        hl["@string"] = { fg = _c.bright_green }
-        hl["@string.documentation"] = { fg = _c.green }
+        hl["@constant"] = { fg = _c.bright_green }
+        hl["@constant.builtin"] = { fg = _c.bright_green }
+        hl["@boolean"] = { fg = _c.bright_green }
+        hl["@number"] = { fg = _c.bright_green }
+        hl["@number.float"] = { fg = _c.bright_green }
+        hl["@string"] = { fg = _c.orange }
+        hl["@string.documentation"] = { fg = _c.orange }
         hl["@comment"] = { fg = _c.muted, italic = true }
         hl["@variable"] = { fg = _c.fg }
         hl["@variable.parameter"] = { fg = _c.blue }

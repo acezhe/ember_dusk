@@ -7,8 +7,9 @@ Checks a colors.toml against the three standards this theme is built on:
 2. Machado/Brettel protan+deutan simulation, CIEDE2000 floor between the
    colour pairs a reader must tell apart (strings vs numbers, errors vs
    warnings, types vs parameters, ...).
-3. Convention: hue and chroma of each role against the family the role is
-   expected to live in.
+3. Convention: hue and chroma of each palette key against its family. Role ->
+   key assignment (string/docstring -> orange, number/constant -> bright_green,
+   ...) is declared in extras/cvd-editor-styles/gen_styles.py.
 
 Usage: palette_check.py [colors.toml ...]
 Exit code 1 when any hard rule fails.
@@ -96,13 +97,13 @@ PAIRS = [("green","orange"),("green","yellow"),("orange","yellow"),
          ("fg","bright_white"),("bright_green","green"),
          ("violet","magenta"),("violet","muted")]
 # role -> (hue range, max chroma)
-FAMILY = {"string":((100,190),80),"bright_green":((100,190),80),
+FAMILY = {"bright_green":((100,190),80),
           "green":((100,190),80),"keyword":((290,350),60),
           "magenta":((290,350),60),"bright_magenta":((290,350),60),
           "function":((200,270),60),"blue":((200,270),60),
-          "bright_blue":((200,275),60),"type":((60,100),60),
+          "bright_blue":((200,275),60),
           "yellow":((60,100),60),"bright_yellow":((60,100),60),
-          "number":((50,85),80),"orange":((50,85),80),
+          "orange":((50,85),80),
           "red":((5,40),80),"bright_red":((5,40),80),
           "cyan":((170,220),60),"bright_cyan":((170,240),40),
           "violet":((285,330),55),

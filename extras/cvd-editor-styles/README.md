@@ -11,16 +11,16 @@ errors. It also implements the palette's intended role assignment from one
 table (`gen_styles.py`): the keyword family is one color (`in` / `and` / `or`
 included), builtin types step down to brown, operators move to the body text
 color, inline code keeps the neutral third text level, and docstrings take the
-dimmer green (not the string color) so a docstring never reads as a variable —
-so `x: int` stops shouting louder than `x`.
+string color, which now sits far from body text and comments — so a docstring
+never reads as a variable, and `x: int` stops shouting louder than `x`.
 
 Comments drop from the old saturated olive to a neutral warm gray (`#7d7a75`,
 3.51:1), so the quiet tier reads as quieter instead of as dimmed prose.
-Strings take a true green (`bright_green` `#74c08a`, 6.89:1), docstrings the
-dimmer `green` (`#4f9f8f`, 4.77:1) at ΔE 20.9 from body text under protan, and
-the number orange is deepened (`#c78a3b`) so strings and numbers separate under
-protan: ΔE 15.0, against 5.1 for v1's bright-orange pairing. The string sits
-at ΔE 14.3 from a variable, so an f-string interpolation stays legible.
+Quoted literals are gold (`orange` `#c78a3b`, 5.09:1) and numbers take the
+green (`bright_green` `#74c08a`, 6.89:1): string vs number is ΔE 15.0 under
+protan, string vs variable 28.7, string vs comment 22.6. Docstrings share the
+string gold, so an f-string interpolation stays legible and a docstring no
+longer reads as dimmed prose.
 
 How far this rides Omarchy's own pipeline: **Helix needs no install** — the
 repo ships `helix.toml` at its root, Omarchy stages colour-only files with the
