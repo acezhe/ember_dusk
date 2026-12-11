@@ -92,7 +92,7 @@ return {
         hl["@string.documentation"] = { fg = _c.light_fg }
         hl["@comment"] = { fg = _c.muted, italic = true }
         hl["@variable"] = { fg = _c.fg }
-        hl["@variable.parameter"] = { fg = _c.cyan }
+        hl["@variable.parameter"] = { fg = _c.bright_cyan }
         hl["@variable.member"] = { fg = _c.cyan }
         hl["@operator"] = { fg = _c.light_fg }
         hl["@markup.raw"] = { fg = _c.light_fg }

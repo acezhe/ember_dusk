@@ -25,7 +25,7 @@
 "comment" = { fg = "muted", modifiers = ["italic"] }
 "variable" = "foreground"
 "variable.builtin" = "foreground"
-"variable.parameter" = "cyan"
+"variable.parameter" = "bright_cyan"
 "variable.other.member" = "cyan"
 "operator" = "light_fg"
 "markup.raw" = "light_fg"

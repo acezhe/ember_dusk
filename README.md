@@ -49,7 +49,7 @@ the palette.*
 | Strings (green) | `#4f9f8f` | 4.77:1 | ≥3:1 ✓ |
 | Numbers (orange) | `#e2973f` | 6.23:1 | ≥3:1 ✓ |
 | Builtin types (brown) | `#a1703f` | 3.50:1 | ≥3:1 ✓ |
-| Parameters (cyan) | `#7aa6b2` | 5.66:1 | ≥3:1 ✓ |
+| Parameters (bright_cyan) | `#b9d2da` | 9.49:1 | ≥3:1 ✓ |
 | Functions (blue) | `#7e9cc4` | 5.31:1 | ≥3:1 ✓ |
 | Constants / types (bright_yellow / yellow) | `#ecd9a4` / `#dfbe72` | 10.73 / 8.39:1 | ≥3:1 ✓ |
 | Errors (bright_red) | `#f39b85` | 7.02:1 | ≥3:1 ✓ (bold + underline via the optional extras) |
@@ -78,13 +78,13 @@ Measured comparison (protan 1.0, CIEDE2000; only v1's worst role pairs listed):
 | string vs number (green / orange) | 5.1 | >13 |
 | type vs number (yellow / orange) | 6.2 | 9.8 |
 | keyword vs function (bright_magenta / blue) | 8.1 | >13 (bold + italic via the optional extras) |
-| body text vs parameter (foreground / cyan) | 8.6 | >13 |
+| body text vs parameter (foreground / bright_cyan) | 8.6 | 14.8 |
 
 Honest limitations:
 
 - Calibration is anchored to the author's own arealme color-vision test (red below 7%, green 15%, blue 85% — close to complete protanopia), then designed to the Machado protan 1.0 worst case — harsher than the author's actual condition.
 - Under an extreme deutan 1.0 simulation, "string vs keyword" at ΔE 4.7 is still weak (compensated by the keyword's bold); under a typical deutan 0.6, every high-frequency pair scores ≥8. Tritan is rare enough that it was not special-cased.
-- To stay pleasant for normal vision, v2 does not maximize normal-vision ΔE for every pair: cyan `#7aa6b2` vs blue `#7e9cc4` scores ΔE 8.4, and the two meet in a signature (`f(x: int)`); bold function names in the optional extras are the redundant cue.
+- To stay pleasant for normal vision, v2 does not maximize normal-vision ΔE for every pair: members keep cyan `#7aa6b2`, which scores ΔE 8.4 from the function blue `#7e9cc4`; the two rarely meet, and parameters moved up to `bright_cyan` (`#b9d2da`), 18.9 from functions, so a signature separates them by color alone.
 - One neutral pair sits above the theme's ΔE 7 floor but below the checker's stricter 12: secondary text (docstrings, operators, inline code) vs body text, 9.9 under protan (`light_foreground` vs `foreground`; a 14.7 L\* step in normal vision). Layout and weight separate them in practice.
 
 ## Install

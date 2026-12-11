@@ -19,8 +19,9 @@ Why these roles (see ../README.md for the longer version):
     its parameter. dark_fg was tried first and rejected: under protan it is
     ΔE 3.9 from muted (docstrings/comments), i.e. invisible next to prose;
     brown scores 8.8 and comments are italic, so the pair stays separable.
-  * operators are light_fg, punctuation rather than a semantic color; cyan is
-    left to parameters so `->` and `n` never share a color. light_fg is also
+  * operators are light_fg, punctuation rather than a semantic color; the
+    cyan family is left to parameters and members so `->` and `n` never share
+    a color. light_fg is also
     the third text level (inline code), instead of sitting unused.
   * docstrings are light_fg, not muted: in a lesson file they are reading
     text (88% of one), and muted is a comment tone. light_fg is the
@@ -103,7 +104,7 @@ NVIM_ROLES = [
     ("@string.documentation", "light_fg", ()),
     ("@comment", "muted", ("italic",)),
     ("@variable", "fg", ()),
-    ("@variable.parameter", "cyan", ()),
+    ("@variable.parameter", "bright_cyan", ()),
     ("@variable.member", "cyan", ()),
     ("@operator", "light_fg", ()),
     ("@markup.raw", "light_fg", ()),
@@ -130,7 +131,7 @@ HELIX_ROLES = [
     ("comment", "muted", ("italic",)),
     ("variable", "foreground", ()),
     ("variable.builtin", "foreground", ()),
-    ("variable.parameter", "cyan", ()),
+    ("variable.parameter", "bright_cyan", ()),
     ("variable.other.member", "cyan", ()),
     ("operator", "light_fg", ()),
     ("markup.raw", "light_fg", ()),
