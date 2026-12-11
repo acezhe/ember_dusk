@@ -26,7 +26,7 @@ return {
         dark_fg = "#8a7e6c",
         light_fg = "#c9bda5",
         bright_fg = "#fbf3e2",
-        muted = "#8d8164",
+        muted = "#86807a",
         red = "#e68770",
         yellow = "#dfbe72",
         orange = "#e2973f",
@@ -88,8 +88,8 @@ return {
         hl["@boolean"] = { fg = _c.bright_yellow }
         hl["@number"] = { fg = _c.orange }
         hl["@number.float"] = { fg = _c.orange }
-        hl["@string"] = { fg = _c.green }
-        hl["@string.documentation"] = { fg = _c.light_fg }
+        hl["@string"] = { fg = _c.bright_green }
+        hl["@string.documentation"] = { fg = _c.green }
         hl["@comment"] = { fg = _c.muted, italic = true }
         hl["@variable"] = { fg = _c.fg }
         hl["@variable.parameter"] = { fg = _c.bright_cyan }

@@ -21,7 +21,7 @@ Every color in this theme is chosen for a checkable reason, ordered by strength 
 2. **Glare & luminance matching**
    - No pure white or pure black anywhere; every wallpaper is a low-luminance, warm-toned nature scene, so wallpaper and UI stay close in brightness and the pupil is not re-adapting between the two.
 3. **Hue & accommodation load**
-   - Blue/violet wavelengths focus in front of the retina (longitudinal chromatic aberration), so saturated blue/violet makes poor body material. The blue `#7e9cc4` and cyan `#7aa6b2` here are pushed to low-saturation gray-blue / gray-cyan and used only as minor accents; the workhorse accents are warm — amber, orange, moss green.
+   - Blue/violet wavelengths focus in front of the retina (longitudinal chromatic aberration), so saturated blue/violet makes poor body material. The blue `#7e9cc4` and cyan `#7aa6b2` here are pushed to low-saturation gray-blue / gray-cyan and used only as minor accents; the workhorse accents are warm — amber, orange, and a desaturated teal on the surviving blue–yellow axis for strings.
    - The palette follows the Solarized methodology: low saturation, one consistent warm color temperature, hues designed as coherent lightness relationships.
 4. **Circadian rhythm (scoped claim)**
    - A warm palette cuts the short-wavelength content (~480 nm, melanopsin peak) that suppresses melatonin at night. Honestly: this helps sleep timing — blue-light filtering has shown no meaningful benefit for eye strain itself (Cochrane 2023 review).
@@ -43,10 +43,11 @@ the palette.*
 |---|---|---|---|
 | Body text / identifiers (foreground) | `#f0e6d2` | 12.10:1 | ≥7:1 ✓ |
 | Bright text (bright_foreground) | `#fbf3e2` | 13.58:1 | ≥7:1 ✓ |
-| Secondary text / docstrings / operators / inline code (light_foreground) | `#c9bda5` | 8.07:1 | ≥7:1 ✓ |
-| Comments (muted) | `#8d8164` | 3.90:1 | ≥3:1 ✓ (italic) |
+| Secondary text / operators / inline code (light_foreground) | `#c9bda5` | 8.07:1 | ≥7:1 ✓ |
+| Comments (muted) | `#86807a` | 3.84:1 | ≥3:1 ✓ (italic) |
 | Keywords (bright_magenta) | `#b36a92` | 3.85:1 | ≥3:1 ✓ (bold + italic in the editor styles) |
-| Strings (green) | `#4f9f8f` | 4.77:1 | ≥3:1 ✓ |
+| Strings (bright_green) | `#6fc0b0` | 7.03:1 | ≥3:1 ✓ |
+| Docstrings (green) | `#4f9f8f` | 4.77:1 | ≥3:1 ✓ |
 | Numbers (orange) | `#e2973f` | 6.23:1 | ≥3:1 ✓ |
 | Builtin types (brown) | `#a1703f` | 3.50:1 | ≥3:1 ✓ |
 | Parameters (bright_cyan) | `#b9d2da` | 9.49:1 | ≥3:1 ✓ |
@@ -60,22 +61,24 @@ Omarchy renders every coding color from this single `colors.toml` into Neovim (a
 
 Through red-green CVD eyes (~8% of males; protan/deutan are the most common), red collapses to dark olive and green to dark khaki — the red–green opponent channel is lost, leaving only **lightness** and the **blue–yellow axis**. Verification method: project all 17 syntax colors through the Machado, Oliveira & Fernandes 2009 (IEEE TVCG) simulation matrices, then compute the CIEDE2000 perceptual distance for every pair (tool: `tools/cvd_check.py`). The v2 palette is calibrated against protan 1.0 (complete protanopia, the worst case), following four design rules:
 
-1. **Lightness ladder**: L\* under protan per syntax role — builtin 49 → keyword 51 → comment 54 → danger red 61 → string 62 (hue separates it further) → number 64 → function blue 65 → parameter 67 → error 68 → diff-add 75 → type 76 → constant 86. Roles that frequently co-occur (type/number, keyword/function, parameter/function) differ by ≥7 in L\*.
-2. **Strings and diff-add moved out of the red-green confusion zone**: v1's grass green was nearly indistinguishable from golden yellow under protan (ΔE 1.9, type vs string). v2 uses teal instead — it sits on the surviving blue–yellow axis, separating from gold by both hue and lightness under protan; under normal vision its distance from golden yellow actually *grew*, from ΔE 16.7 to 33.1.
+1. **Lightness ladder**: L\* under protan per syntax role — builtin 49 → keyword 51 → comment 54 → danger red 61 → docstring 62 → number 64 → function blue 65 → member cyan 67 → error 68 → string 74 → diff-add 75 → type 76 → parameter 84 → constant 86. Roles that frequently co-occur (type/string, type/number, keyword/function, parameter/function) differ by ≥7 in L\* or ≥15 in ΔE (type vs string: 18.8 with 1.6 L\* between them).
+2. **Strings take the bright tier, docstrings the dim one**: v1's grass green was nearly indistinguishable from golden yellow under protan (ΔE 1.9, type vs string). v2 stays on teal, which sits on the surviving blue–yellow axis and desaturates to neutral under protan: the bright string scores ΔE 18.8 from type and 23.0 from numbers under protan, 30.7 / 39.6 under normal vision. A true green still collapses into the number orange (ΔE 2.7), so the hue stays out of the red-green zone; docstrings sit one step down in the same family (`green`, ΔE 9.5, 4.77:1).
 3. **Non-color redundancy (optional second channel)**: the palette is calibrated to stand alone — that is the theme's CVD answer. For anyone who also wants weight/shape cues (bold + italic keywords, italic comments, bold + underlined errors), [`extras/cvd-editor-styles/`](./extras/cvd-editor-styles/) layers them on: Helix ships with the theme, Neovim needs one hook because Omarchy refuses theme-shipped `*.lua`.
 4. **The blue / blue-gray family stays put**: the blue–yellow axis survives red-green CVD completely, so function and parameter blues need no concessions.
 
-One deliberate trade: docstrings are prose, so they get the secondary-text tier (`light_foreground`, 8.07:1) rather than the comment band. The stock yellow made a lesson file's long docstrings a wall of one hue, and muted (3.9:1) is too dim for text you actually read; code stays at foreground, comments at muted.
+One deliberate trade: docstrings keep the string family at the dim step (`green`, 4.77:1) instead of `light_foreground`, so the bright string tier has a lower partner (ΔE 9.5 under protan, 9.8 under normal vision) where the stock mapping expects one. Comments moved to a neutral warm gray: the old muted was a saturated olive (C 17, h 91) on the body-text hue, so it read as dimmed prose; `#86807a` keeps that quiet tier at 3.84:1 with C 4.2, in the range the stock themes measure.
 
 Measured comparison (protan 1.0, CIEDE2000; only v1's worst role pairs listed):
 
 | Syntax role pair | v1 | v2 |
 |---|---|---|
 | constant vs diff-add (bright_yellow / bright_green) | 1.4 | >12 |
-| type vs string (yellow / green) | 1.9 | >30 |
-| comment vs danger red (muted / red) | 4.0 | 7.5 (italic as a redundant cue) |
-| comment vs error (muted / bright_red) | 5.2 | 11.1 |
-| string vs number (green / orange) | 5.1 | >13 |
+| type vs string (yellow / bright_green) | 1.9 | 18.8 |
+| comment vs danger red (muted / red) | 4.0 | 13.6 (italic as a redundant cue) |
+| comment vs error (muted / bright_red) | 5.2 | 16.5 |
+| string vs number (bright_green / orange) | 5.1 | 23.0 |
+| string vs parameter (bright_green / bright_cyan) | — | 11.1 |
+| string vs comment (bright_green / muted) | — | 17.4 |
 | type vs number (yellow / orange) | 6.2 | 9.8 |
 | keyword vs function (bright_magenta / blue) | 8.1 | >13 (bold + italic via the optional extras) |
 | body text vs parameter (foreground / bright_cyan) | 8.6 | 14.8 |
@@ -83,9 +86,9 @@ Measured comparison (protan 1.0, CIEDE2000; only v1's worst role pairs listed):
 Honest limitations:
 
 - Calibration is anchored to the author's own arealme color-vision test (red below 7%, green 15%, blue 85% — close to complete protanopia), then designed to the Machado protan 1.0 worst case — harsher than the author's actual condition.
-- Under an extreme deutan 1.0 simulation, "string vs keyword" at ΔE 4.7 is still weak (compensated by the keyword's bold); under a typical deutan 0.6, every high-frequency pair scores ≥8. Tritan is rare enough that it was not special-cased.
+- Under an extreme deutan 1.0 simulation, "docstring green vs keyword" at ΔE 4.5 is still weak (compensated by the keyword's bold); the bright string is 12.9 from keywords. Under a typical deutan 0.6, every high-frequency pair scores ≥8. Tritan is rare enough that it was not special-cased.
 - To stay pleasant for normal vision, v2 does not maximize normal-vision ΔE for every pair: members keep cyan `#7aa6b2`, which scores ΔE 8.4 from the function blue `#7e9cc4`; the two rarely meet, and parameters moved up to `bright_cyan` (`#b9d2da`), 18.9 from functions, so a signature separates them by color alone.
-- One neutral pair sits above the theme's ΔE 7 floor but below the checker's stricter 12: secondary text (docstrings, operators, inline code) vs body text, 9.9 under protan (`light_foreground` vs `foreground`; a 14.7 L\* step in normal vision). Layout and weight separate them in practice.
+- One neutral pair sits above the theme's ΔE 7 floor but below the checker's stricter 12: secondary text (operators, inline code) vs body text, 9.9 under protan (`light_foreground` vs `foreground`; a 14.7 L\* step in normal vision). Layout and weight separate them in practice.
 
 ## Install
 

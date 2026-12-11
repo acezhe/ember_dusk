@@ -28,10 +28,17 @@ Why these roles (see ../README.md for the longer version):
     cyan family is left to parameters and members so `->` and `n` never share
     a color. light_fg is also
     the third text level (inline code), instead of sitting unused.
-  * docstrings are light_fg, not muted: in a lesson file they are reading
-    text (88% of one), and muted is a comment tone. light_fg is the
-    secondary-text tier: still a step below code, but 8.07:1 instead of 3.9,
-    and the stock yellow wall is gone.
+  * comments are a neutral warm gray: the old muted was a saturated olive
+    (C 17, h 91) sitting on the body-text hue, so it read as dimmed prose
+    instead of a quieter tier. Stock themes keep comments at C < 7 or on a
+    cool hue, which is what muted now measures.
+  * strings take the bright tier (bright_green) and docstrings sit one step
+    down in the same family (green): a mid-tone string at L* 60 has the same
+    weight as comments, 6 L* away, while stock themes put 20-40 L* between
+    them. Teal, not a true green, is still the protan-safe choice: a true
+    green collapses into the number orange (deltaE 2.7) under protan, while
+    teal desaturates to neutral and keeps deltaE 23 from numbers and 11 from
+    parameters. The docstring step keeps its own pair at 9.5.
 
 Run with no arguments to rewrite both files. `--check` exits non-zero when the
 files are stale (useful in CI).
@@ -105,8 +112,8 @@ NVIM_ROLES = [
     ("@boolean", "bright_yellow", ()),
     ("@number", "orange", ()),
     ("@number.float", "orange", ()),
-    ("@string", "green", ()),
-    ("@string.documentation", "light_fg", ()),
+    ("@string", "bright_green", ()),
+    ("@string.documentation", "green", ()),
     ("@comment", "muted", ("italic",)),
     ("@variable", "fg", ()),
     ("@variable.parameter", "bright_cyan", ()),
@@ -131,8 +138,8 @@ HELIX_ROLES = [
     ("constant.builtin", "bright_yellow", ()),
     ("boolean", "bright_yellow", ()),
     ("constant.numeric", "orange", ()),
-    ("constant.character", "green", ()),
-    ("string", "green", ()),
+    ("constant.character", "bright_green", ()),
+    ("string", "bright_green", ()),
     ("comment", "muted", ("italic",)),
     ("variable", "foreground", ()),
     ("variable.builtin", "foreground", ()),
