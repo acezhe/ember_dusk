@@ -13,8 +13,8 @@
 # ember:roles:begin
 "keyword" = { fg = "bright_magenta", modifiers = ["bold"] }
 "keyword.control" = { fg = "bright_magenta", modifiers = ["bold", "italic"] }
-"function" = "blue"
-"function.builtin" = "blue"
+"function" = "violet"
+"function.builtin" = "violet"
 "function.macro" = "bright_magenta"
 "type" = "yellow"
 "type.builtin" = "brown"
@@ -27,7 +27,7 @@
 "comment" = { fg = "muted", modifiers = ["italic"] }
 "variable" = "foreground"
 "variable.builtin" = "foreground"
-"variable.parameter" = "violet"
+"variable.parameter" = "blue"
 "variable.other.member" = "cyan"
 "operator" = "foreground"
 "markup.raw" = "light_fg"

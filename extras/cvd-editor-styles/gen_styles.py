@@ -38,10 +38,10 @@ Why these roles (see ../README.md for the longer version):
     number moved down to a deeper orange (h 70, L* 62): string/number is 21.0
     under protan, where the earlier teal/no-green choice was made against a
     much yellower orange. Comments stay 25.7 away from strings.
-  * parameters use `violet` (h 305, C 51): under protan/deutan the surviving
+  * functions use `violet` (h 305, C 51): under protan/deutan the surviving
     blue-yellow band has no free hue left for an identifier color, so the one
-    saturated cool hue goes to short, individually read tokens, and functions
-    move to a pale blue to make room (13.9 / 11.4 apart).
+    saturated cool hue goes to short, bold tokens, and parameters move to a
+    pale blue to make room (13.9 / 11.4 apart).
   * constants and booleans use the number color instead of their own cream
     step: stock themes fold them into the numeric family, and the old cream
     sat 5.1 from the type yellow under protan, i.e. a duplicate.
@@ -105,11 +105,11 @@ NVIM_ROLES = [
     ("@keyword.storage", "bright_magenta", ("bold", "italic")),
     ("@keyword.function", "bright_magenta", ("bold", "italic")),
     ("@keyword.operator", "bright_magenta", ("bold", "italic")),
-    ("@function", "blue", ("bold",)),
-    ("@function.call", "blue", ("bold",)),
-    ("@function.method", "blue", ("bold",)),
-    ("@function.method.call", "blue", ("bold",)),
-    ("@function.builtin", "blue", ("bold",)),
+    ("@function", "violet", ("bold",)),
+    ("@function.call", "violet", ("bold",)),
+    ("@function.method", "violet", ("bold",)),
+    ("@function.method.call", "violet", ("bold",)),
+    ("@function.builtin", "violet", ("bold",)),
     ("@function.macro", "bright_magenta", ()),
     ("@type", "yellow", ("bold",)),
     ("@type.definition", "yellow", ("bold",)),
@@ -123,7 +123,7 @@ NVIM_ROLES = [
     ("@string.documentation", "green", ()),
     ("@comment", "muted", ("italic",)),
     ("@variable", "fg", ()),
-    ("@variable.parameter", "violet", ()),
+    ("@variable.parameter", "blue", ()),
     ("@variable.member", "cyan", ()),
     ("@operator", "fg", ()),
     ("@markup.raw", "light_fg", ()),
@@ -136,8 +136,8 @@ NVIM_ROLES = [
 HELIX_ROLES = [
     ("keyword", "bright_magenta", ("bold",)),
     ("keyword.control", "bright_magenta", ("bold", "italic")),
-    ("function", "blue", ()),
-    ("function.builtin", "blue", ()),
+    ("function", "violet", ()),
+    ("function.builtin", "violet", ()),
     ("function.macro", "bright_magenta", ()),
     ("type", "yellow", ()),
     ("type.builtin", "brown", ()),
@@ -150,7 +150,7 @@ HELIX_ROLES = [
     ("comment", "muted", ("italic",)),
     ("variable", "foreground", ()),
     ("variable.builtin", "foreground", ()),
-    ("variable.parameter", "violet", ()),
+    ("variable.parameter", "blue", ()),
     ("variable.other.member", "cyan", ()),
     ("operator", "foreground", ()),
     ("markup.raw", "light_fg", ()),

@@ -76,11 +76,11 @@ return {
         hl["@keyword.storage"] = { fg = _c.bright_magenta, bold = true, italic = true }
         hl["@keyword.function"] = { fg = _c.bright_magenta, bold = true, italic = true }
         hl["@keyword.operator"] = { fg = _c.bright_magenta, bold = true, italic = true }
-        hl["@function"] = { fg = _c.blue, bold = true }
-        hl["@function.call"] = { fg = _c.blue, bold = true }
-        hl["@function.method"] = { fg = _c.blue, bold = true }
-        hl["@function.method.call"] = { fg = _c.blue, bold = true }
-        hl["@function.builtin"] = { fg = _c.blue, bold = true }
+        hl["@function"] = { fg = _c.violet, bold = true }
+        hl["@function.call"] = { fg = _c.violet, bold = true }
+        hl["@function.method"] = { fg = _c.violet, bold = true }
+        hl["@function.method.call"] = { fg = _c.violet, bold = true }
+        hl["@function.builtin"] = { fg = _c.violet, bold = true }
         hl["@function.macro"] = { fg = _c.bright_magenta }
         hl["@type"] = { fg = _c.yellow, bold = true }
         hl["@type.definition"] = { fg = _c.yellow, bold = true }
@@ -94,7 +94,7 @@ return {
         hl["@string.documentation"] = { fg = _c.green }
         hl["@comment"] = { fg = _c.muted, italic = true }
         hl["@variable"] = { fg = _c.fg }
-        hl["@variable.parameter"] = { fg = _c.violet }
+        hl["@variable.parameter"] = { fg = _c.blue }
         hl["@variable.member"] = { fg = _c.cyan }
         hl["@operator"] = { fg = _c.fg }
         hl["@markup.raw"] = { fg = _c.light_fg }
