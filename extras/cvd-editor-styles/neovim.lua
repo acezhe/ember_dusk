@@ -21,7 +21,7 @@ return {
         bg = "#2b2620",
         dark_bg = "#211d18",
         darker_bg = "#171410",
-        lighter_bg = "#3b342a",
+        lighter_bg = "#3f342a",
         fg = "#f0e6d2",
         dark_fg = "#8a7e6c",
         light_fg = "#c9bda5",
@@ -32,7 +32,7 @@ return {
         orange = "#c78a3b",
         green = "#4f9f8f",
         cyan = "#7aa9a9",
-        blue = "#8eb4e7",
+        blue = "#a0cafe",
         magenta = "#c07ba2",
         brown = "#a1703f",
         bright_red = "#f39b85",
@@ -41,13 +41,14 @@ return {
         bright_cyan = "#b9d2da",
         bright_blue = "#adc6ee",
         bright_magenta = "#c07ba2",
+        violet = "#a98ee8",
         accent = "#d9a870",
         cursor = "#fbf3e2",
         foreground = "#f0e6d2",
         background = "#2b2620",
-        selection = "#463f35",
+        selection = "#4a3a2b",
         selection_foreground = "#fbf3e2",
-        selection_background = "#463f35",
+        selection_background = "#4a3a2b",
         -- ember:colors:end
       },
 
@@ -93,7 +94,7 @@ return {
         hl["@string.documentation"] = { fg = _c.green }
         hl["@comment"] = { fg = _c.muted, italic = true }
         hl["@variable"] = { fg = _c.fg }
-        hl["@variable.parameter"] = { fg = _c.bright_cyan }
+        hl["@variable.parameter"] = { fg = _c.violet }
         hl["@variable.member"] = { fg = _c.cyan }
         hl["@operator"] = { fg = _c.fg }
         hl["@markup.raw"] = { fg = _c.light_fg }

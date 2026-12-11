@@ -93,7 +93,8 @@ PAIRS = [("green","orange"),("green","yellow"),("orange","yellow"),
          ("red","muted"),("bright_red","muted"),
          ("blue","cyan"),("cyan","bright_cyan"),
          ("type","yellow"),("brown","muted"),
-         ("fg","bright_white"),("bright_green","green")]
+         ("fg","bright_white"),("bright_green","green"),
+         ("violet","magenta"),("violet","muted")]
 # role -> (hue range, max chroma)
 FAMILY = {"string":((100,190),80),"bright_green":((100,190),80),
           "green":((100,190),80),"keyword":((290,350),60),
@@ -104,6 +105,7 @@ FAMILY = {"string":((100,190),80),"bright_green":((100,190),80),
           "number":((50,85),80),"orange":((50,85),80),
           "red":((5,40),80),"bright_red":((5,40),80),
           "cyan":((170,220),60),"bright_cyan":((170,240),40),
+          "violet":((285,330),55),
           "muted":((0,360),15)}
 QUIET_ROLES = {"muted", "brown", "dark_foreground"}
 BOLD_ROLES = {"keyword", "magenta", "bright_magenta", "function"}

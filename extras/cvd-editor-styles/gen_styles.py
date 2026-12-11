@@ -31,12 +31,17 @@ Why these roles (see ../README.md for the longer version):
     (C 17, h 91) sitting on the body-text hue, so it read as dimmed prose
     instead of a quieter tier. Stock themes keep comments at C < 7 or on a
     cool hue, which is what muted now measures (C 2, h 84).
-  * strings are a true green (bright_green, h 143, L* 72) and docstrings share
-    it: a docstring is a string literal, and the two stop being a pair that
-    reads as "two greens". A green is only safe because the number moved down
-    to a deeper orange (h 70, L* 62): string/number is 16.1 under protan,
-    where the earlier teal/no-green choice was made against a much yellower
-    orange. Comments stay 21.2 away from strings.
+  * strings are a true green (bright_green, h 151, L* 79) and docstrings take
+    the darker `green` tier (h 178, L* 60): a docstring sits beside variables,
+    not beside other strings, and at the string color it read as "another
+    variable" (ΔE 9.7 from fg under protan). A green is only safe because the
+    number moved down to a deeper orange (h 70, L* 62): string/number is 21.0
+    under protan, where the earlier teal/no-green choice was made against a
+    much yellower orange. Comments stay 25.7 away from strings.
+  * parameters use `violet` (h 305, C 51): under protan/deutan the surviving
+    blue-yellow band has no free hue left for an identifier color, so the one
+    saturated cool hue goes to short, individually read tokens, and functions
+    move to a pale blue to make room (13.9 / 11.4 apart).
   * constants and booleans use the number color instead of their own cream
     step: stock themes fold them into the numeric family, and the old cream
     sat 5.1 from the type yellow under protan, i.e. a duplicate.
@@ -77,6 +82,7 @@ LUA_COLORS = [
     ("bright_cyan", "bright_cyan"),
     ("bright_blue", "bright_blue"),
     ("bright_magenta", "bright_magenta"),
+    ("violet", "violet"),
     ("accent", "accent"),
     ("cursor", "bright_foreground"),
     ("foreground", "foreground"),
@@ -117,7 +123,7 @@ NVIM_ROLES = [
     ("@string.documentation", "green", ()),
     ("@comment", "muted", ("italic",)),
     ("@variable", "fg", ()),
-    ("@variable.parameter", "bright_cyan", ()),
+    ("@variable.parameter", "violet", ()),
     ("@variable.member", "cyan", ()),
     ("@operator", "fg", ()),
     ("@markup.raw", "light_fg", ()),
@@ -144,7 +150,7 @@ HELIX_ROLES = [
     ("comment", "muted", ("italic",)),
     ("variable", "foreground", ()),
     ("variable.builtin", "foreground", ()),
-    ("variable.parameter", "bright_cyan", ()),
+    ("variable.parameter", "violet", ()),
     ("variable.other.member", "cyan", ()),
     ("operator", "foreground", ()),
     ("markup.raw", "light_fg", ()),
@@ -172,6 +178,7 @@ HELIX_PALETTE = [
     ("dark_fg", "dark_foreground"),
     ("light_fg", "light_foreground"),
     ("accent", "accent"),
+    ("violet", "violet"),
     ("orange", "orange"),
     ("brown", "brown"),
     ("bright_red", "bright_red"),
