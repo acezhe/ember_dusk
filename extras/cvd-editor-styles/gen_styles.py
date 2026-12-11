@@ -20,7 +20,7 @@ Neovim and magenta in Helix, numbers orange in Neovim and yellow in Helix.
 
 Why these roles (see ../README.md for the longer version):
   * builtin types (int, str, list) sit on brown, a low-chroma step of the
-    literal hue (brown h68 vs orange h70), so an annotation stays quieter than
+    literal hue (brown h67 vs orange h69), so an annotation stays quieter than
     its parameter. dark_fg was tried first and rejected: under protan it is
     ΔE 3.9 from muted (comments), i.e. invisible next to prose;
     brown scores 8.8 and comments are italic, so the pair stays separable.
@@ -31,10 +31,10 @@ Why these roles (see ../README.md for the longer version):
     (C 17, h 91) sitting on the body-text hue, so it read as dimmed prose
     instead of a quieter tier. Stock themes keep comments at C < 7 or on a
     cool hue, which is what muted now measures (C 2, h 84).
-  * strings and docstrings are gold (orange, h 70, C 45, L* 62). A docstring
+  * strings and docstrings are gold (orange, h 69, C 42, L* 60). A docstring
     sits beside variables and parameters, not beside other strings, so it takes
     the string color; in green it read as "another variable" (DeltaE 9.7 from
-    body text under protan). Gold puts it 25.7 from body text and 22.6 from
+    body text under protan). Gold puts it 28.2 from body text and 19.0 from
     comments, the two things it actually sits beside.
   * numbers, booleans and constants take bright_green (h 151, L* 72): values
     without quotes, 14.0 from the gold of quoted text. Their weak pairs are the

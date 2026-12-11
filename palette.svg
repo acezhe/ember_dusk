@@ -124,20 +124,20 @@
 <text x="340" y="578" fill="#c07ba2" font-size="14">Ag 01 代码 code</text>
 <rect x="574" y="562" width="220" height="21" fill="#282620"/>
 <text x="580" y="578" fill="#8089a3" font-size="14">Ag 01 代码 code</text>
-<rect x="16" y="592" width="18" height="15" rx="3" fill="#c78a3b" stroke="#3f342a" stroke-width="1"/>
+<rect x="16" y="592" width="18" height="15" rx="3" fill="#bd854b" stroke="#3f342a" stroke-width="1"/>
 <text x="46" y="604" fill="#f0e6d2" font-size="12" font-family="ui-monospace, monospace">orange</text>
-<text x="226" y="604" fill="#7d7a75" font-size="11.5" font-family="ui-monospace, monospace">#c78a3b</text>
+<text x="226" y="604" fill="#7d7a75" font-size="11.5" font-family="ui-monospace, monospace">#bd854b</text>
 <rect x="334" y="589" width="220" height="21" fill="#2b2620"/>
-<text x="340" y="605" fill="#c78a3b" font-size="14">Ag 01 代码 code</text>
+<text x="340" y="605" fill="#bd854b" font-size="14">Ag 01 代码 code</text>
 <rect x="574" y="589" width="220" height="21" fill="#282620"/>
-<text x="580" y="605" fill="#9f8e32" font-size="14">Ag 01 代码 code</text>
-<rect x="16" y="619" width="18" height="15" rx="3" fill="#a1703f" stroke="#3f342a" stroke-width="1"/>
+<text x="580" y="605" fill="#978946" font-size="14">Ag 01 代码 code</text>
+<rect x="16" y="619" width="18" height="15" rx="3" fill="#9a6b3d" stroke="#3f342a" stroke-width="1"/>
 <text x="46" y="631" fill="#f0e6d2" font-size="12" font-family="ui-monospace, monospace">brown</text>
-<text x="226" y="631" fill="#7d7a75" font-size="11.5" font-family="ui-monospace, monospace">#a1703f</text>
+<text x="226" y="631" fill="#7d7a75" font-size="11.5" font-family="ui-monospace, monospace">#9a6b3d</text>
 <rect x="334" y="616" width="220" height="21" fill="#2b2620"/>
-<text x="340" y="632" fill="#a1703f" font-size="14">Ag 01 代码 code</text>
+<text x="340" y="632" fill="#9a6b3d" font-size="14">Ag 01 代码 code</text>
 <rect x="574" y="616" width="220" height="21" fill="#282620"/>
-<text x="580" y="632" fill="#80743b" font-size="14">Ag 01 代码 code</text>
+<text x="580" y="632" fill="#7a6e39" font-size="14">Ag 01 代码 code</text>
 <text x="16" y="659" fill="#d9a870" font-size="12" font-weight="700">Syntax · ANSI 8-15</text>
 <rect x="16" y="673" width="18" height="15" rx="3" fill="#d97c68" stroke="#3f342a" stroke-width="1"/>
 <text x="46" y="685" fill="#f0e6d2" font-size="12" font-family="ui-monospace, monospace">bright_red</text>

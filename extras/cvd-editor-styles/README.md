@@ -16,9 +16,9 @@ never reads as a variable, and `x: int` stops shouting louder than `x`.
 
 Comments drop from the old saturated olive to a neutral warm gray (`#7d7a75`,
 3.51:1), so the quiet tier reads as quieter instead of as dimmed prose.
-Quoted literals are gold (`orange` `#c78a3b`, 5.09:1) and numbers take the
-green (`bright_green` `#74c08a`, 6.89:1): string vs number is ΔE 15.0 under
-protan, string vs variable 28.7, string vs comment 22.6. Docstrings share the
+Quoted literals are gold (`orange` `#bd854b`, 4.73:1) and numbers take the
+green (`bright_green` `#74c08a`, 6.89:1): string vs number is ΔE 14.5 under
+protan, string vs variable 28.2, string vs comment 19.0. Docstrings share the
 string gold, so an f-string interpolation stays legible and a docstring no
 longer reads as dimmed prose.
 
