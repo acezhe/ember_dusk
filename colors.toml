@@ -1,13 +1,13 @@
 mode = "dark"
 
 accent = "#d9a870"
-selection = "#463f35"
+selection = "#4a3a2b"
 muted = "#7d7a75"
 
 background = "#2b2620"
 dark_background = "#211d18"
 darker_background = "#171410"
-lighter_background = "#3b342a"
+lighter_background = "#3f342a"
 
 foreground = "#f0e6d2"
 dark_foreground = "#8a7e6c"
