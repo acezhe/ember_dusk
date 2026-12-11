@@ -114,7 +114,7 @@ NVIM_ROLES = [
     ("@number", "orange", ()),
     ("@number.float", "orange", ()),
     ("@string", "bright_green", ()),
-    ("@string.documentation", "bright_green", ()),
+    ("@string.documentation", "green", ()),
     ("@comment", "muted", ("italic",)),
     ("@variable", "fg", ()),
     ("@variable.parameter", "bright_cyan", ()),

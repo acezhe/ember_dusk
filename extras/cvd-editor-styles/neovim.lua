@@ -32,15 +32,15 @@ return {
         orange = "#c78a3b",
         green = "#4f9f8f",
         cyan = "#7aa9a9",
-        blue = "#7e9cc4",
+        blue = "#8eb4e7",
         magenta = "#c07ba2",
         brown = "#a1703f",
         bright_red = "#f39b85",
         bright_yellow = "#ecd9a4",
-        bright_green = "#85ba90",
+        bright_green = "#9bd0a9",
         bright_cyan = "#b9d2da",
         bright_blue = "#adc6ee",
-        bright_magenta = "#b36a92",
+        bright_magenta = "#c07ba2",
         accent = "#d9a870",
         cursor = "#fbf3e2",
         foreground = "#f0e6d2",
@@ -90,7 +90,7 @@ return {
         hl["@number"] = { fg = _c.orange }
         hl["@number.float"] = { fg = _c.orange }
         hl["@string"] = { fg = _c.bright_green }
-        hl["@string.documentation"] = { fg = _c.bright_green }
+        hl["@string.documentation"] = { fg = _c.green }
         hl["@comment"] = { fg = _c.muted, italic = true }
         hl["@variable"] = { fg = _c.fg }
         hl["@variable.parameter"] = { fg = _c.bright_cyan }
