@@ -16,7 +16,7 @@
 本主题的每一处取色都有可检验的依据，按证据强度排序：
 
 1. **对比度与极性（证据最硬）**
-   - 全部颜色按 WCAG 2.1 公式逐个校验：正文对比 ≥7:1（AAA），点缀色 ≥3:1。校验脚本见 `tools/check_contrast.py`。
+   - 全部颜色按 WCAG 2.1 公式逐个校验（正文 ≥4.5:1，低调文字 ≥3:1），并检查色相/彩度是否落在各自家族内；门禁是 `tools/palette_check.py`。
    - 阅读与校对研究普遍显示"深字浅底"准确率更高；散光人群在"亮字暗底"下会有光晕（halo）。深色主题因此刻意压低前景/背景亮度落差：暖棕黑底 `#2b2620`（非纯黑），暖米白字 `#f0e6d2`（非纯白），正文对比 12.1:1。
 2. **眩光与亮度匹配**
    - 拒绝纯白/纯黑极端值；壁纸全部选低亮度暖调自然景，与 UI 亮度接近，瞳孔不在两者间反复适应。
@@ -56,7 +56,7 @@ Machado protan 1.0（红色盲最坏情况）模拟。改了调色板后跑 `pyt
 
 ### 色觉缺陷适配 / Color-vision deficiency (CVD)
 
-红绿色弱（男性约 8%，以 protan/deutan 最常见）眼中，红→深橄榄、绿→暗卡其，红绿对立信息塌缩，只剩**明度**与**蓝黄轴**两个通道可用。本主题的校验方法：用 Machado, Oliveira & Fernandes 2009（IEEE TVCG）的生理模拟矩阵把 17 个语法色投影到色觉缺陷视角，再以 CIEDE2000 计算任意两色的感知距离（工具：`tools/cvd_check.py`）。v2 调色板按 protan 1.0（完全红色盲，最坏情况）校准，四条设计规则：
+红绿色弱（男性约 8%，以 protan/deutan 最常见）眼中，红→深橄榄、绿→暗卡其，红绿对立信息塌缩，只剩**明度**与**蓝黄轴**两个通道可用。本主题的校验方法：用 Machado, Oliveira & Fernandes 2009（IEEE TVCG）的生理模拟矩阵把 17 个语法色投影到色觉缺陷视角，再以 CIEDE2000 计算读者必须区分开的色对的感知距离，下限 ΔE 9（工具：`tools/palette_check.py`）。调色板按 protan 1.0（完全红色盲，最坏情况）校准，四条设计规则：
 
 1. **明度阶梯**：protan 视角下各语法角色的 L\* 为——内置类型 49 → 注释 51 → 关键字/错误 57 → 字符串与 docstring 59 → 危险红 61 → 函数紫 65 → 数字与成员青 73 → 次级文字 76 → 类型 78 → 参数蓝 82 → 正文 91。高频共现的角色对 ΔE ≥10（字符串 vs 变量 28.7，字符串 vs 关键字 37.5，字符串 vs 数字 15.0，数字 vs 成员 27.3，类型 vs 字符串 15.1，关键字 vs 函数 14.0）；未达标的对列在「局限」里。
 2. **带引号的字面量用金，不带引号的值用绿**：字符串与 docstring 同取 `orange`（`#c78a3b`，h 72，5.09:1）；数字、布尔与常量同取 `bright_green`（`#74c08a`，h 150，6.89:1）。docstring 在代码里挨着变量和参数，所以跟字符串同色：protan 下离正文 28.7、离注释 22.6，正是它实际相邻的两类文字；旧方案里那颗暗绿在 deutan 下离注释只有 8.5、离关键字 5.0。f-string 依旧可读——金色与奶油色正文相距 28.7，字符串与数字在 protan 下 15.0（deutan 14.0）、与关键字 37.5。被挤到紧处的是数字 vs 类型（protan 7.6，deutan 12.2）；数字靠字形、类型靠加粗，都不单靠颜色。
@@ -67,7 +67,7 @@ Machado protan 1.0（红色盲最坏情况）模拟。改了调色板后跑 `pyt
 
 实测对比（protan 1.0，CIEDE2000，只列 v1 最差的角色对）：
 
-| 语法角色对 | v1 | v2 |
+| 语法角色对 | v1 | 现在 |
 |---|---|---|
 | 常量 vs 字符串 bright_green / orange | 1.4 | 15.0 |
 | 类型 vs 字符串 yellow / orange | 1.9 | 15.1 |
@@ -120,8 +120,9 @@ ember_dusk/
 ├── backgrounds/            # 4 张壁纸，1-*.jpg 为默认壁纸
 ├── preview.png             # omarchy agent look theme 生成预览（布局示意）
 ├── preview-desktop.jpg     # 真实桌面实拍（2880×1800，Neovim + btop）
-├── tools/check_contrast.py # WCAG 对比度校验脚本
-├── tools/cvd_check.py      # 色觉缺陷可分辨度校验（Machado 模拟 + CIEDE2000）
+├── palette.svg             # 全部颜色的生成预览（README 图）
+├── tools/palette_check.py  # 对比度、色相/彩度惯例与 CVD 门禁
+├── tools/make_palette.py   # 由 colors.toml 重新生成 palette.svg
 └── tools/fix_menu_border.py # 把菜单/启动器描边对齐到主题边框
 ```
 
@@ -137,8 +138,8 @@ ember_dusk/
 ## 校验 / Verify
 
 ```bash
-python3 tools/check_contrast.py colors.toml   # 19 项对比度检查
-python3 tools/cvd_check.py colors.toml        # protan 1.0/0.85 可分辨度逐对检查（SIMS 改 ('deutan',1.0) 测绿色盲）
+python3 tools/palette_check.py colors.toml   # 对比度、色相/彩度与 protan/deutan 门禁
+python3 tools/make_palette.py                # 改了调色板后重新生成 palette.svg
 omarchy agent look theme ~/.config/omarchy/themes/ember-dusk   # 官方主题预览与校验
 ```
 

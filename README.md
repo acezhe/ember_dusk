@@ -16,7 +16,7 @@ Below is a real desktop screenshot (2880×1800, Neovim + btop, straight out of t
 Every color in this theme is chosen for a checkable reason, ordered by strength of evidence:
 
 1. **Contrast & polarity (the hard evidence)**
-   - Every color is checked against the WCAG 2.1 formula: body text ≥7:1 (AAA), accent colors ≥3:1. Checker: `tools/check_contrast.py`.
+   - Every color is checked against the WCAG 2.1 formula (body text ≥4.5:1, quietly styled text ≥3:1) and against its expected hue/chroma family; the gate is `tools/palette_check.py`.
    - Reading and proofreading studies consistently favor dark-on-light, and people with astigmatism see halation (halos) on light-on-dark. A dark theme therefore deliberately narrows the luminance gap between ink and canvas: warm brown-black background `#2b2620` (never pure black), warm off-white text `#f0e6d2` (never pure white) — body contrast 12.1:1.
 2. **Glare & luminance matching**
    - No pure white or pure black anywhere; every wallpaper is a low-luminance, warm-toned nature scene, so wallpaper and UI stay close in brightness and the pupil is not re-adapting between the two.
@@ -58,7 +58,7 @@ Omarchy renders every coding color from this single `colors.toml` into Neovim (a
 
 ### Color-vision deficiency (CVD)
 
-Through red-green CVD eyes (~8% of males; protan/deutan are the most common), red collapses to dark olive and green to dark khaki — the red–green opponent channel is lost, leaving only **lightness** and the **blue–yellow axis**. Verification method: project all 17 syntax colors through the Machado, Oliveira & Fernandes 2009 (IEEE TVCG) simulation matrices, then compute the CIEDE2000 perceptual distance for every pair (tool: `tools/cvd_check.py`). The v2 palette is calibrated against protan 1.0 (complete protanopia, the worst case), following four design rules:
+Through red-green CVD eyes (~8% of males; protan/deutan are the most common), red collapses to dark olive and green to dark khaki — the red–green opponent channel is lost, leaving only **lightness** and the **blue–yellow axis**. Verification method: project all 17 syntax colors through the Machado, Oliveira & Fernandes 2009 (IEEE TVCG) simulation matrices, then compute the CIEDE2000 perceptual distance for every pair a reader must tell apart, floor ΔE 9 (tool: `tools/palette_check.py`). The palette is calibrated against protan 1.0 (complete protanopia, the worst case), following four design rules:
 
 1. **Lightness ladder**: L\* under protan per syntax role — builtin 49 → comment 51 → keyword/error 57 → string and docstring 59 → danger red 61 → function violet 65 → number and member cyan 73 → secondary text 76 → type 78 → parameter blue 82 → body 91. Roles that frequently co-occur differ by ≥10 in ΔE (string vs variable 28.7, string vs keyword 37.5, string vs number 15.0, number vs member 27.3, type vs string 15.1, keyword vs function 14.0). The pairs that fall short are listed under Limitations.
 2. **Quoted literals are gold, values without quotes are green**: strings and docstrings share `orange` (`#c78a3b`, h 72, 5.09:1); numbers, booleans and constants share `bright_green` (`#74c08a`, h 150, 6.89:1). A docstring sits inside code, next to variables and parameters, so it takes the string colour: under protan it is 28.7 from body text and 22.6 from comments, the two things it actually sits beside, where the old dim green sat 8.5 from a comment and 5.0 from a keyword under deutan. The f-string case stays legible because gold and the cream body text sit 28.7 apart, and a string sits 15.0 from a number under protan (14.0 under deutan), 37.5 from a keyword. The pair that moved into the tight spot is number vs type (7.6 protan, 12.2 deutan); numbers keep their digit glyphs and type is bold, so neither is carried by colour alone.
@@ -69,7 +69,7 @@ One deliberate trade: numbers wear the green and quoted literals wear the gold, 
 
 Measured comparison (protan 1.0, CIEDE2000; only v1's worst role pairs listed):
 
-| Syntax role pair | v1 | v2 |
+| Syntax role pair | v1 | now |
 |---|---|---|
 | constant vs string (bright_green / orange) | 1.4 | 15.0 |
 | type vs string (yellow / orange) | 1.9 | 15.1 |
@@ -121,8 +121,9 @@ ember_dusk/
 ├── extras/cvd-editor-styles/ # optional bold/underline layer for Neovim (its own README)
 ├── preview.png              # layout mock from `omarchy agent look theme`
 ├── preview-desktop.jpg      # real desktop screenshot (2880×1800, Neovim + btop)
-├── tools/check_contrast.py  # WCAG contrast checker
-├── tools/cvd_check.py       # CVD distinguishability checker (Machado simulation + CIEDE2000)
+├── palette.svg              # generated preview of every color (README figure)
+├── tools/palette_check.py   # contrast, hue/chroma convention and CVD gate
+├── tools/make_palette.py    # regenerate palette.svg from colors.toml
 └── tools/fix_menu_border.py # align menu/launcher border with the theme border
 ```
 
@@ -138,8 +139,8 @@ These screens **follow `colors.toml` automatically — the theme needs (and shou
 ## Verify
 
 ```bash
-python3 tools/check_contrast.py colors.toml   # 19 contrast checks
-python3 tools/cvd_check.py colors.toml        # pairwise distinguishability under protan 1.0/0.85 (edit SIMS to ('deutan', 1.0) to test deuteranopia)
+python3 tools/palette_check.py colors.toml   # contrast, hue/chroma and protan/deutan gate
+python3 tools/make_palette.py                # regenerate palette.svg after retuning
 omarchy agent look theme ~/.config/omarchy/themes/ember-dusk   # official theme preview & validation
 ```
 
