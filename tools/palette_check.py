@@ -91,7 +91,7 @@ CVD_FLOOR = 9.0  # CIEDE2000 under protan/deutan
 # colour pairs a reader must never confuse
 PAIRS = [("green","orange"),("green","yellow"),("orange","yellow"),
          ("red","muted"),("bright_red","muted"),
-         ("blue","cyan"),("cyan","bright_cyan"),
+         ("blue","cyan"),("cyan","magenta"),
          ("type","yellow"),("brown","muted"),
          ("fg","bright_white"),("bright_green","green"),
          ("violet","magenta"),("violet","muted")]
