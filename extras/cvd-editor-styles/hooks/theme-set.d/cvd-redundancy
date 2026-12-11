@@ -1,17 +1,31 @@
 #!/usr/bin/env bash
-# ember-dusk (optional add-on): restore the theme's own Neovim spec after a
-# theme set. Part of extras/cvd-editor-styles — set up by its install.sh.
+# ember-dusk (optional add-on): give Neovim this theme's role mapping after
+# a theme set. Part of extras/cvd-editor-styles — set up by its install.sh.
 #
-# `omarchy theme install` git-clones the theme, and Omarchy refuses
-# theme-shipped *.lua for git-installed themes, so neovim.lua's CVD styles
-# never reach the generated theme. This hook copies the spec back from the
-# installed repo after every `omarchy theme set`. It is a no-op when the
-# staged file already matches (symlink or manual-copy installs).
+# Helix needs no hook: Ember Dusk ships helix.toml at the repo root, Omarchy
+# stages colour-only files itself, and the staged file wins over its stock
+# template. Neovim differs: Omarchy refuses any *.lua from a git-cloned
+# theme, so this hook copies the spec from the theme's own checkout into the
+# staged theme after every switch. It is scoped by the staged colors.toml
+# matching ours, so switching to another theme leaves that theme alone.
 set -euo pipefail
 
-theme="${1:-}"
-src="$HOME/.config/omarchy/themes/$theme/neovim.lua"
-dst="$HOME/.local/state/omarchy/current/theme/neovim.lua"
+state="$HOME/.local/state/omarchy/current/theme"
+dst="$state/neovim.lua"
 
-[[ -n $theme && -f $src && -f $dst ]] || exit 0
+[[ -f $dst ]] || exit 0
+
+repo=""
+for d in "$HOME/.config/omarchy/themes/ember-dusk" \
+         "$HOME/.config/omarchy/themes/ember_dusk" \
+         "$HOME/.config/omarchy/themes/Ember Dusk"; do
+  [[ -f $d/colors.toml ]] && { repo=$d; break; }
+done
+[[ -n $repo ]] || exit 0
+
+# Another theme is active: its staged palette is not ours.
+cmp -s "$repo/colors.toml" "$state/colors.toml" || exit 0
+
+src="$repo/extras/cvd-editor-styles/neovim.lua"
+[[ -f $src ]] || exit 0
 cmp -s "$src" "$dst" || cp -- "$src" "$dst"

@@ -1,13 +1,15 @@
-# Ember Dusk theme for Helix — OPTIONAL CVD add-on (see ../README.md).
-# Install with extras/cvd-editor-styles/install.sh; `omarchy theme set` then
-# copies this file into the generated theme instead of rendering its stock
-# template. The [palette] and syntax role blocks are generated from
-# colors.toml and gen_styles.py — edit those, not the blocks.
+# Ember Dusk theme for Helix.
+#
+# Omarchy stages this file with the theme: a theme-shipped helix.toml wins
+# over its stock template, so Helix gets the role mapping below with no
+# extra install step. The [palette] and syntax role blocks are generated
+# from ../colors.toml by extras/cvd-editor-styles/gen_styles.py — edit the
+# table there, not the blocks.
 #
 # Syntax
 # CVD non-color redundancy: keywords are bold, error scopes are bold +
 # underlined, so weight and underline carry the role when hue fails.
-# Generated from the ROLES table in gen_styles.py; do not edit.
+# Generated from the HELIX_ROLES table in gen_styles.py; do not edit.
 # ember:roles:begin
 "keyword" = { fg = "bright_magenta", modifiers = ["bold"] }
 "keyword.control" = { fg = "bright_magenta", modifiers = ["bold", "italic"] }

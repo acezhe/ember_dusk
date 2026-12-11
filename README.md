@@ -45,16 +45,16 @@ the palette.*
 | Bright text (bright_foreground) | `#fbf3e2` | 13.58:1 | ≥7:1 ✓ |
 | Secondary text / docstrings / operators / inline code (light_foreground) | `#c9bda5` | 8.07:1 | ≥7:1 ✓ |
 | Comments (muted) | `#8d8164` | 3.90:1 | ≥3:1 ✓ (italic) |
-| Keywords (bright_magenta) | `#b36a92` | 3.85:1 | ≥3:1 ✓ (bold + italic via the optional extras) |
+| Keywords (bright_magenta) | `#b36a92` | 3.85:1 | ≥3:1 ✓ (bold + italic in the editor styles) |
 | Strings (green) | `#4f9f8f` | 4.77:1 | ≥3:1 ✓ |
 | Numbers (orange) | `#e2973f` | 6.23:1 | ≥3:1 ✓ |
 | Builtin types (brown) | `#a1703f` | 3.50:1 | ≥3:1 ✓ |
 | Parameters (bright_cyan) | `#b9d2da` | 9.49:1 | ≥3:1 ✓ |
 | Functions (blue) | `#7e9cc4` | 5.31:1 | ≥3:1 ✓ |
 | Constants / types (bright_yellow / yellow) | `#ecd9a4` / `#dfbe72` | 10.73 / 8.39:1 | ≥3:1 ✓ |
-| Errors (bright_red) | `#f39b85` | 7.02:1 | ≥3:1 ✓ (bold + underline via the optional extras) |
+| Errors (bright_red) | `#f39b85` | 7.02:1 | ≥3:1 ✓ (bold + underline in the editor styles) |
 
-Omarchy renders every coding color from this single `colors.toml` into Neovim (aether), VS Code, Helix, terminal ANSI, and more. The optional extras implement the role assignment above in Neovim and Helix (one deliberate deviation: docstrings ride the secondary-text tier); the stock templates approximate it.
+Omarchy renders every coding color from this single `colors.toml` into Neovim (aether), VS Code, Helix, terminal ANSI, and more. Helix also gets the role assignment above, because this repo ships `helix.toml` at its root and Omarchy stages colour-only files with the theme. Neovim needs the optional add-on (Omarchy refuses theme-shipped `*.lua`); VS Code keeps Omarchy's stock role template. The stock templates approximate the table where this repo does not override them.
 
 ### Color-vision deficiency (CVD)
 
@@ -62,7 +62,7 @@ Through red-green CVD eyes (~8% of males; protan/deutan are the most common), re
 
 1. **Lightness ladder**: L\* under protan per syntax role — builtin 49 → keyword 51 → comment 54 → danger red 61 → string 62 (hue separates it further) → number 64 → function blue 65 → parameter 67 → error 68 → diff-add 75 → type 76 → constant 86. Roles that frequently co-occur (type/number, keyword/function, parameter/function) differ by ≥7 in L\*.
 2. **Strings and diff-add moved out of the red-green confusion zone**: v1's grass green was nearly indistinguishable from golden yellow under protan (ΔE 1.9, type vs string). v2 uses teal instead — it sits on the surviving blue–yellow axis, separating from gold by both hue and lightness under protan; under normal vision its distance from golden yellow actually *grew*, from ΔE 16.7 to 33.1.
-3. **Non-color redundancy (optional second channel)**: the palette is calibrated to stand alone — that is the theme's CVD answer. For anyone who also wants weight/shape cues (bold + italic keywords, italic comments, bold + underlined errors), [`extras/cvd-editor-styles/`](./extras/cvd-editor-styles/) layers them onto Neovim and Helix in one command.
+3. **Non-color redundancy (optional second channel)**: the palette is calibrated to stand alone — that is the theme's CVD answer. For anyone who also wants weight/shape cues (bold + italic keywords, italic comments, bold + underlined errors), [`extras/cvd-editor-styles/`](./extras/cvd-editor-styles/) layers them on: Helix ships with the theme, Neovim needs one hook because Omarchy refuses theme-shipped `*.lua`.
 4. **The blue / blue-gray family stays put**: the blue–yellow axis survives red-green CVD completely, so function and parameter blues need no concessions.
 
 One deliberate trade: docstrings are prose, so they get the secondary-text tier (`light_foreground`, 8.07:1) rather than the comment band. The stock yellow made a lesson file's long docstrings a wall of one hue, and muted (3.9:1) is too dim for text you actually read; code stays at foreground, comments at muted.
@@ -94,9 +94,9 @@ omarchy theme install https://github.com/acezhe/ember_dusk
 omarchy theme set "Ember Dusk"
 ```
 
-That is the whole install — every color everywhere is generated from `colors.toml`, including the CVD-calibrated palette (see [CVD](#color-vision-deficiency-cvd)). Nothing else is required.
+That is the whole install — every color everywhere is generated from `colors.toml`, including the CVD-calibrated palette (see [CVD](#color-vision-deficiency-cvd)). Nothing else is required. Helix also picks up the theme's syntax roles, because `helix.toml` ships with the theme and Omarchy stages it.
 
-Optionally, [`extras/cvd-editor-styles/`](./extras/cvd-editor-styles/) layers bold/underline non-color cues on top in Neovim and Helix. It is a deliberate add-on, not part of the theme: the palette alone is the CVD solution.
+Optionally, [`extras/cvd-editor-styles/`](./extras/cvd-editor-styles/) layers bold/underline non-color cues on top in Neovim (Helix already has them from `helix.toml`). It is a deliberate add-on, not part of the theme: the palette alone is the CVD solution.
 
 The theme applies to everything Omarchy manages: terminal, Hyprland borders, fcitx5 candidate window, btop, Neovim, VS Code, Helix, Qt, browser accent color, shell prompt, and more.
 
@@ -111,8 +111,9 @@ python3 tools/fix_menu_border.py   # writes ~/.config/omarchy/shell.toml — ide
 ```
 ember_dusk/
 ├── colors.toml              # the palette — single source of truth for every color (and the CVD solution)
+├── helix.toml               # Helix syntax roles, staged by Omarchy with the theme
 ├── backgrounds/             # 4 wallpapers; 1-*.jpg is the default
-├── extras/cvd-editor-styles/ # optional bold/underline layer for Neovim & Helix (its own README)
+├── extras/cvd-editor-styles/ # optional bold/underline layer for Neovim (its own README)
 ├── preview.png              # layout mock from `omarchy agent look theme`
 ├── preview-desktop.jpg      # real desktop screenshot (2880×1800, Neovim + btop)
 ├── tools/check_contrast.py  # WCAG contrast checker
@@ -120,7 +121,7 @@ ember_dusk/
 └── tools/fix_menu_border.py # align menu/launcher border with the theme border
 ```
 
-> **Why the repo ships no editor configs.** Omarchy renders every editor theme from `colors.toml` through its stock templates, and a hand-written file shipped by a *git-cloned* theme can override — or silently break — that pipeline (`*.lua` is discarded for security; terminal configs and `vscode.json` too). The palette is calibrated to be self-sufficient, so the default theme stays pure generation; the optional [`extras/cvd-editor-styles/`](./extras/cvd-editor-styles/) add-on shows how an override is installed consciously.
+> **Why the repo ships one editor config and nothing else.** Omarchy stages colour-only files a theme ships (a staged `helix.toml` wins over its stock template), so the Helix role mapping travels with the theme. Files that run code are refused for git-cloned themes (`*.lua`, terminal configs that name a program, `vscode.json`), so the Neovim spec cannot ship that way — the optional [`extras/cvd-editor-styles/`](./extras/cvd-editor-styles/) installs one theme-set hook for it. The palette stays the only thing that must be right.
 
 ## Boot, login & lock screens
 
@@ -137,7 +138,7 @@ python3 tools/cvd_check.py colors.toml        # pairwise distinguishability unde
 omarchy agent look theme ~/.config/omarchy/themes/ember-dusk   # official theme preview & validation
 ```
 
-CVD is solved by the palette above; if you want the optional bold/underline layer, run `extras/cvd-editor-styles/install.sh` and re-apply the theme (details in [its README](./extras/cvd-editor-styles/)). In other editors, the equivalent manual setup is: bold for keywords, bold + underline for errors.
+CVD is solved by the palette above; for the optional bold/underline layer, apply the theme for Helix (`helix.toml` ships with it) and run `extras/cvd-editor-styles/install.sh` for Neovim (details in [its README](./extras/cvd-editor-styles/)). In other editors, the equivalent manual setup is: bold for keywords, bold + underline for errors.
 
 ## Wallpaper credits
 

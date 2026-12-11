@@ -4,10 +4,15 @@
 The palette lives in ../../colors.toml. Every syntax role is assigned a
 palette key exactly once, below, and both editors are rendered from it:
 
-  * neovim.lua  -- the `opts.colors` table and the `on_highlights` role
-                   overrides (between the ember:colors / ember:roles markers)
-  * helix.toml  -- the `[palette]` block and the syntax scopes (between the
-                   ember:palette / ember:roles markers)
+  * helix.toml  -- at the repo root: the `[palette]` block and the syntax
+                   scopes (between the ember:palette / ember:roles markers).
+                   Omarchy stages it with the theme (colour-only files are
+                   welcome), and the staged file wins over its stock template.
+  * neovim.lua  -- here, next to this script: the `opts.colors` table and the
+                   `on_highlights` role overrides (between the ember:colors /
+                   ember:roles markers). Omarchy refuses `*.lua` from a
+                   git-cloned theme, so the hook in hooks/theme-set.d copies
+                   this file into the staged theme after each theme set.
 
 Why a table: the theme previously wrote the role mapping three times (README,
 aether overrides, Helix scopes) and they drifted, e.g. parameters were cyan in
@@ -29,7 +34,7 @@ Why these roles (see ../README.md for the longer version):
     and the stock yellow wall is gone.
 
 Run with no arguments to rewrite both files. `--check` exits non-zero when the
-files are stale (useful in CI). install.sh runs this before copying.
+files are stale (useful in CI).
 """
 import re
 import sys
@@ -219,7 +224,7 @@ def replace_block(text, begin, end, body):
 def main():
     pal = tomllib.loads(PALETTE.read_text())
     lua_path = HERE / "neovim.lua"
-    helix_path = HERE / "helix.toml"
+    helix_path = HERE.parents[1] / "helix.toml"
 
     lua = lua_path.read_text()
     lua = replace_block(lua, "-- ember:colors:begin", "-- ember:colors:end",

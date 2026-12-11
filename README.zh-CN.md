@@ -43,16 +43,16 @@ Machado protan 1.0（红色盲最坏情况）模拟。改了调色板后跑 `pyt
 | 亮正文 bright_foreground | `#fbf3e2` | 13.58:1 | ≥7:1 ✓ |
 | 次级文字/docstring/运算符/行内代码 light_foreground | `#c9bda5` | 8.07:1 | ≥7:1 ✓ |
 | 注释 muted | `#8d8164` | 3.90:1 | ≥3:1 ✓（斜体） |
-| 关键字 bright_magenta | `#b36a92` | 3.85:1 | ≥3:1 ✓（可选 extras 提供加粗+斜体） |
+| 关键字 bright_magenta | `#b36a92` | 3.85:1 | ≥3:1 ✓（编辑器样式提供加粗+斜体） |
 | 字符串 green | `#4f9f8f` | 4.77:1 | ≥3:1 ✓ |
 | 数字 orange | `#e2973f` | 6.23:1 | ≥3:1 ✓ |
 | 内置类型 brown | `#a1703f` | 3.50:1 | ≥3:1 ✓ |
 | 参数 bright_cyan | `#b9d2da` | 9.49:1 | ≥3:1 ✓ |
 | 函数 blue | `#7e9cc4` | 5.31:1 | ≥3:1 ✓ |
 | 常量/类型 bright_yellow / yellow | `#ecd9a4` / `#dfbe72` | 10.73 / 8.39:1 | ≥3:1 ✓ |
-| 错误 bright_red | `#f39b85` | 7.02:1 | ≥3:1 ✓（可选 extras 提供加粗+下划线） |
+| 错误 bright_red | `#f39b85` | 7.02:1 | ≥3:1 ✓（编辑器样式提供加粗+下划线） |
 
-编码配色由 Omarchy 从同一份 `colors.toml` 渲染到 Neovim（aether）、VS Code、Helix、终端 ANSI 等。可选 extras 在 Neovim 与 Helix 中实现上表的角色分配（docstring 一处有意偏离）；默认模板为近似映射。
+编码配色由 Omarchy 从同一份 `colors.toml` 渲染到 Neovim（aether）、VS Code、Helix、终端 ANSI 等。Helix 还直接得到上表的角色分配——本仓库在根目录带了 `helix.toml`，Omarchy 会把主题自带的纯颜色文件随主题一起收下；Neovim 需要可选附加包（Omarchy 拒绝主题自带的 `*.lua`）；VS Code 使用 Omarchy 官方角色模板。未被本仓库覆盖的模板处为近似映射。
 
 ### 色觉缺陷适配 / Color-vision deficiency (CVD)
 
@@ -60,7 +60,7 @@ Machado protan 1.0（红色盲最坏情况）模拟。改了调色板后跑 `pyt
 
 1. **明度阶梯**：protan 视角下各语法角色的 L\* 为——内置类型 49 → 关键字 51 → 注释 54 → 危险红 61 → 字符串 62（色相另分离）→ 数字 64 → 函数蓝 65 → 错误 68 → diff 新增 75 → 类型 76 → 参数 83 → 常量 86。高频共现的角色对（类型/数字、关键字/函数、参数/函数）明度差 ≥7。
 2. **字符串与 diff 新增移出红绿混淆区**：v1 的草绿在 protan 眼里与金黄几乎重合（ΔE 1.9，类型 vs 字符串）。v2 改用蓝青系 teal——落在幸存的蓝黄轴上，protan 下靠色相+明度双重分离，正常视觉下与金色类型的区分度反而从 ΔE 16.7 提升到 33.1。
-3. **非颜色冗余（可选的第二通道）**：调色板已校准为可独立工作——这就是主题的 CVD 答案。若还想要字重/形状线索（关键字加粗+斜体、注释斜体、错误加粗+下划线），一条命令即可为 Neovim 与 Helix 叠加 [`extras/cvd-editor-styles/`](./extras/cvd-editor-styles/)。
+3. **非颜色冗余（可选的第二通道）**：调色板已校准为可独立工作——这就是主题的 CVD 答案。若还想要字重/形状线索（关键字加粗+斜体、注释斜体、错误加粗+下划线），[`extras/cvd-editor-styles/`](./extras/cvd-editor-styles/) 可以叠加：Helix 随主题自带，Neovim 需要一个 hook，因为 Omarchy 拒绝主题自带的 `*.lua`。
 4. **蓝蓝灰族保持原位**：蓝黄轴对红绿色弱完全幸存，函数蓝与参数浅青的蓝系不需让位。
 
 一处有意取舍：docstring 是学习者真正阅读的正文，所以给它次级文字层（`light_foreground`，8.07:1），而不是注释层——原来的黄色会让长篇 docstring 变成一整堵单色墙，而 muted（3.9:1）对要读的文字太暗。代码正文仍是 foreground，注释仍是 muted。
@@ -92,9 +92,9 @@ omarchy theme install https://github.com/acezhe/ember_dusk
 omarchy theme set "Ember Dusk"
 ```
 
-这就是安装的全部——所有颜色的每一处输出都由 `colors.toml` 生成，包括 CVD 校准过的调色板（见 [CVD](#色觉缺陷适配--color-vision-deficiency-cvd)）。无需其它步骤。
+这就是安装的全部——所有颜色的每一处输出都由 `colors.toml` 生成，包括 CVD 校准过的调色板（见 [CVD](#色觉缺陷适配--color-vision-deficiency-cvd)）。无需其它步骤。Helix 的语法角色分配也随主题到来，因为 `helix.toml` 就在仓库根目录，由 Omarchy 自己随主题收下。
 
-可选：[`extras/cvd-editor-styles/`](./extras/cvd-editor-styles/) 可在 Neovim 与 Helix 上叠加加粗/斜体/下划线等非颜色线索。它是有意独立的附加包，不属于主题本体——调色板本身就是 CVD 解决方案。
+可选：[`extras/cvd-editor-styles/`](./extras/cvd-editor-styles/) 可在 Neovim 上叠加加粗/斜体/下划线等非颜色线索（Helix 已有）。它是有意独立的附加包，不属于主题本体——调色板本身就是 CVD 解决方案。
 
 主题会应用到 Omarchy 管理的全部应用（终端、Hyprland 边框、fcitx5 候选框、btop、Neovim、VS Code、Helix、Qt、浏览器色条、shell 提示符等）。
 
@@ -110,7 +110,8 @@ python3 tools/fix_menu_border.py --with-selected   # 连选中行描边一起对
 ```
 ember_dusk/
 ├── colors.toml             # 调色板（唯一的颜色来源，所有应用配色由它生成，也是 CVD 解决方案本体）
-├── extras/cvd-editor-styles/ # 可选的加粗/下划线层（Neovim & Helix，见其 README）
+├── helix.toml              # Helix 语法角色，由 Omarchy 随主题收下
+├── extras/cvd-editor-styles/ # 可选的加粗/下划线层（Neovim，见其 README）
 ├── backgrounds/            # 4 张壁纸，1-*.jpg 为默认壁纸
 ├── preview.png             # omarchy agent look theme 生成预览（布局示意）
 ├── preview-desktop.jpg     # 真实桌面实拍（2880×1800，Neovim + btop）
@@ -119,7 +120,7 @@ ember_dusk/
 └── tools/fix_menu_border.py # 把菜单/启动器描边对齐到主题边框
 ```
 
-> **仓库默认不带编辑器配置的原因。** `omarchy theme set` 会用官方模板从 `colors.toml` 渲染所有编辑器配置；而主题自带的同名文件会顶掉这条官方生成管线（git 克隆的主题出于安全还会被丢弃 `*.lua`、终端配置与 `vscode.json`）。调色板已按 CVD 校准到独立可用，因此默认主题保持纯生成、零副作用；想叠加非颜色线索的人用 [`extras/cvd-editor-styles/`](./extras/cvd-editor-styles/) 显式安装即可（其中演示了 override 的正确姿势）。
+> **仓库只带一份编辑器配置的原因。** Omarchy 会把主题自带的纯颜色文件随主题一起收下（自带的 `helix.toml` 会顶掉官方模板），所以 Helix 的角色映射随主题同行。会执行代码的文件对 git 克隆的主题一律拒绝（`*.lua`、会指定启动程序的终端配置、`vscode.json`），所以 Neovim 的 spec 无法这样随主题分发——可选的 [`extras/cvd-editor-styles/`](./extras/cvd-editor-styles/) 通过一个 theme-set hook 安装它。真正必须正确的仍然只有调色板。
 
 ## 登录 / 锁屏 / 开机画面 / Boot, Login, Lock
 
@@ -136,7 +137,7 @@ python3 tools/cvd_check.py colors.toml        # protan 1.0/0.85 可分辨度逐�
 omarchy agent look theme ~/.config/omarchy/themes/ember-dusk   # 官方主题预览与校验
 ```
 
-CVD 由上面的调色板解决；想要可选的加粗/下划线层，跑 `extras/cvd-editor-styles/install.sh` 再重新应用主题（细节见[它的 README](./extras/cvd-editor-styles/)）。其它编辑器的等价配置：Keyword 加粗，ErrorMsg 加粗+下划线。
+CVD 由上面的调色板解决；想要可选的加粗/下划线层，Helix 随主题应用即可（`helix.toml` 自带），Neovim 跑一次 `extras/cvd-editor-styles/install.sh`（细节见[它的 README](./extras/cvd-editor-styles/)）。其它编辑器的等价配置：Keyword 加粗，ErrorMsg 加粗+下划线。
 
 ## 壁纸来源 / Wallpaper credits
 
