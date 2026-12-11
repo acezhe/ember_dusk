@@ -16,10 +16,11 @@ so `x: int` stops shouting louder than `x`.
 
 Comments drop from the old saturated olive to a neutral warm gray (`#7d7a75`,
 3.51:1), so the quiet tier reads as quieter instead of as dimmed prose.
-Strings take a true green (`bright_green` `#9bd0a9`, 8.56:1), docstrings the
+Strings take a true green (`bright_green` `#74c08a`, 6.89:1), docstrings the
 dimmer `green` (`#4f9f8f`, 4.77:1) at ΔE 20.9 from body text under protan, and
 the number orange is deepened (`#c78a3b`) so strings and numbers separate under
-protan: ΔE 21.0, against 5.1 for v1's bright-orange pairing.
+protan: ΔE 15.0, against 5.1 for v1's bright-orange pairing. The string sits
+at ΔE 14.3 from a variable, so an f-string interpolation stays legible.
 
 How far this rides Omarchy's own pipeline: **Helix needs no install** — the
 repo ships `helix.toml` at its root, Omarchy stages colour-only files with the
