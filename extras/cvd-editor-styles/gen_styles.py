@@ -178,6 +178,7 @@ HELIX_PALETTE = [
     ("color6", "cyan"),
     ("color7", "foreground"),
     ("color8", "muted"),
+    ("muted", "muted"),
     ("dark_background", "dark_background"),
     ("darker_background", "darker_background"),
     ("bright_foreground", "bright_foreground"),
