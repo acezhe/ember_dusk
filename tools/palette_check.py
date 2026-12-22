@@ -8,7 +8,7 @@ Checks a colors.toml against the three standards this theme is built on:
    colour pairs a reader must tell apart (strings vs numbers, errors vs
    warnings, types vs parameters, ...).
 3. Convention: hue and chroma of each palette key against its family. Role ->
-   key assignment (string/docstring -> orange, number/constant -> bright_green,
+   key assignment (string/docstring -> bright_green, number/constant -> orange,
    ...) is declared in extras/cvd-editor-styles/gen_styles.py.
 
 Usage: palette_check.py [colors.toml ...]
@@ -95,6 +95,7 @@ PAIRS = [("green","orange"),("green","yellow"),("orange","yellow"),
          ("blue","cyan"),("cyan","magenta"),
          ("type","yellow"),("brown","muted"),
          ("fg","bright_white"),("bright_green","green"),
+         ("green","bright_magenta"),("bright_green","bright_magenta"),
          ("violet","magenta"),("violet","muted")]
 # role -> (hue range, max chroma)
 FAMILY = {"bright_green":((100,190),80),

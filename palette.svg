@@ -96,13 +96,13 @@
 <text x="340" y="470" fill="#d8c477" font-size="14">Ag 01 代码 code</text>
 <rect x="574" y="454" width="220" height="21" fill="#282620"/>
 <text x="580" y="470" fill="#d2c171" font-size="14">Ag 01 代码 code</text>
-<rect x="16" y="484" width="18" height="15" rx="3" fill="#4f9f8f" stroke="#3f342a" stroke-width="1"/>
+<rect x="16" y="484" width="18" height="15" rx="3" fill="#669c84" stroke="#3f342a" stroke-width="1"/>
 <text x="46" y="496" fill="#f0e6d2" font-size="12" font-family="ui-monospace, monospace">green</text>
-<text x="226" y="496" fill="#7d7a75" font-size="11.5" font-family="ui-monospace, monospace">#4f9f8f</text>
+<text x="226" y="496" fill="#7d7a75" font-size="11.5" font-family="ui-monospace, monospace">#669c84</text>
 <rect x="334" y="481" width="220" height="21" fill="#2b2620"/>
-<text x="340" y="497" fill="#4f9f8f" font-size="14">Ag 01 代码 code</text>
+<text x="340" y="497" fill="#669c84" font-size="14">Ag 01 代码 code</text>
 <rect x="574" y="481" width="220" height="21" fill="#282620"/>
-<text x="580" y="497" fill="#99978e" font-size="14">Ag 01 代码 code</text>
+<text x="580" y="497" fill="#9a9583" font-size="14">Ag 01 代码 code</text>
 <rect x="16" y="511" width="18" height="15" rx="3" fill="#4cbbc8" stroke="#3f342a" stroke-width="1"/>
 <text x="46" y="523" fill="#f0e6d2" font-size="12" font-family="ui-monospace, monospace">cyan</text>
 <text x="226" y="523" fill="#7d7a75" font-size="11.5" font-family="ui-monospace, monospace">#4cbbc8</text>

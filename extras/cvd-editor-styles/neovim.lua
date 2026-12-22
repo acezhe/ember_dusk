@@ -30,7 +30,7 @@ return {
         red = "#e68770",
         yellow = "#d8c477",
         orange = "#d98a2f",
-        green = "#4f9f8f",
+        green = "#669c84",
         cyan = "#4cbbc8",
         blue = "#a0cafe",
         magenta = "#c07ba2",
